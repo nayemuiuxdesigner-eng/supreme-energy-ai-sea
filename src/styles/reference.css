@@ -1,0 +1,501 @@
+/*
+ * Client reference style (Oct 2026): colours and type taken from the client's dashboard reference image.
+ * Royal-navy surfaces with blue-lit edges, a blue gradient active nav pill, colour-tinted KPI tiles,
+ * solid round activity badges, Segoe-style type. Loaded after enterprise.css, so it wins.
+ */
+:root {
+  --font-ui: 'Segoe UI', 'Open Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Segoe UI', 'Open Sans', system-ui, -apple-system, sans-serif;
+  --font-hud: 'Segoe UI', 'Open Sans', system-ui, sans-serif;
+
+  --bg-base: #040b1f;
+  --bg-surface: #0a1634;
+  --bg-surface-2: #0d1b3f;
+  --bg-elevated: #10224d;
+
+  --line: rgba(74, 118, 230, 0.26);
+  --line-strong: rgba(96, 140, 255, 0.4);
+
+  --text-secondary: #c6d3f2;
+  --text-muted: #8796bd;
+
+  --primary: #2563ff;
+  --primary-hover: #3b76ff;
+  --primary-pressed: #1d4fd6;
+  --grad-primary: linear-gradient(90deg, #1d4ed8 0%, #2f6bff 100%);
+
+  --r-lg: 14px;
+  --r-xl: 18px;
+
+  --tint-green: #1fd18a;
+  --tint-purple: #c264ff;
+  --tint-gold: #f5b81c;
+  --tint-blue: #4aa3ff;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-base);
+}
+
+/* ---------- Shell: deep navy with a soft blue glow ---------- */
+.shell {
+  background:
+    radial-gradient(1000px 600px at 30% -12%, rgba(37, 99, 255, 0.22), transparent 70%),
+    radial-gradient(800px 600px at 100% 100%, rgba(37, 99, 255, 0.12), transparent 70%),
+    var(--bg-base);
+  background-attachment: fixed;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  background: linear-gradient(180deg, #0a1636 0%, #071029 100%);
+  border-right: 1px solid var(--line);
+}
+
+.sidebar__group-label {
+  color: #6f80ad;
+  font-size: 10px;
+}
+
+.nav-item {
+  border-radius: 8px;
+  color: #dbe5ff;
+  font-weight: 500;
+}
+
+.nav-item__icon {
+  color: #a9c1ff;
+}
+
+.nav-item:hover {
+  background: rgba(37, 99, 255, 0.12);
+  color: #fff;
+}
+
+.nav-item.is-active {
+  background: var(--grad-primary);
+  box-shadow: 0 6px 18px rgba(37, 99, 255, 0.35);
+  color: #fff;
+}
+
+.nav-item.is-active::before {
+  display: none;
+}
+
+.nav-item.is-active .nav-item__icon,
+.nav-item:hover .nav-item__icon {
+  color: #fff;
+}
+
+.sidebar__plan {
+  border: 1px solid var(--line);
+  background: rgba(37, 99, 255, 0.08);
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  background: rgba(7, 16, 41, 0.9);
+  border-bottom: 1px solid var(--line);
+}
+
+.avatar {
+  background: var(--grad-primary);
+}
+
+/* ---------- Page header: big white title, light subtitle ---------- */
+.page-header__eyebrow {
+  color: #7fa6ff;
+}
+
+.page-header__title {
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.page-header__desc {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.card__title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ---------- Panels: royal navy with lit edges ---------- */
+.card,
+.panel {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(16, 36, 84, 0.72) 0%, rgba(9, 21, 52, 0.92) 100%);
+  box-shadow:
+    0 0 0 1px rgba(37, 99, 255, 0.05),
+    0 0 24px rgba(37, 99, 255, 0.08),
+    0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.card:hover,
+.panel:hover {
+  box-shadow:
+    0 0 0 1px rgba(37, 99, 255, 0.05),
+    0 0 24px rgba(37, 99, 255, 0.08),
+    0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal {
+  background: linear-gradient(180deg, #0f2150 0%, #0a1738 100%);
+  border-color: var(--line-strong);
+}
+
+.input {
+  background: rgba(5, 13, 36, 0.8);
+  border-color: var(--line-strong);
+}
+
+.btn--primary {
+  background: var(--grad-primary);
+  box-shadow: 0 6px 18px rgba(37, 99, 255, 0.35);
+}
+
+.btn--primary:hover {
+  background: linear-gradient(90deg, #2858e8 0%, #3d78ff 100%);
+}
+
+.btn--secondary {
+  background: rgba(37, 99, 255, 0.08);
+  border-color: var(--line-strong);
+}
+
+.link {
+  color: #5a9bff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tab.is-active,
+.segmented__opt.is-active {
+  background: var(--grad-primary);
+}
+
+/* ---------- Dashboard: welcome panel with tinted KPI tiles ---------- */
+.welcome {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.welcome__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.welcome__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 12px;
+  border: 1px solid rgba(31, 209, 138, 0.35);
+  background: rgba(13, 80, 82, 0.55);
+  color: #3ef0b0;
+}
+
+.welcome__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.welcome__title {
+  margin: 0;
+  color: #fff;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.welcome__sub {
+  margin: 2px 0 0;
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.welcome .kpis {
+  margin: 0;
+}
+
+.kpi {
+  --t: var(--tint-blue);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--t) 38%, transparent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--t) 26%, transparent) 0%, color-mix(in srgb, var(--t) 8%, transparent) 100%);
+  box-shadow: none;
+}
+
+.kpi:hover {
+  transform: none;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--t) 22%, transparent);
+}
+
+.kpi--products {
+  --t: var(--tint-green);
+}
+
+.kpi--markets {
+  --t: var(--tint-purple);
+}
+
+.kpi--languages {
+  --t: var(--tint-gold);
+  background: linear-gradient(160deg, rgba(28, 46, 104, 0.85) 0%, rgba(14, 28, 70, 0.85) 100%);
+  border-color: rgba(96, 140, 255, 0.3);
+}
+
+.kpi--ready {
+  --t: var(--tint-blue);
+}
+
+.kpi__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 0;
+  background: color-mix(in srgb, var(--t) 20%, transparent);
+  color: var(--t);
+  box-shadow: none;
+}
+
+.kpi__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.kpi__label {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.kpi__value {
+  color: #fff;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 600;
+  text-shadow: none;
+  font-style: normal;
+}
+
+.kpi__hint {
+  color: var(--text-secondary);
+}
+
+/* Recent activity: solid round badges */
+.log__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--c);
+  color: #fff;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 45%, transparent);
+}
+
+.log__icon svg {
+  width: 18px;
+  height: 18px;
+  color: #fff;
+}
+
+.log__title {
+  color: #fff;
+  font-weight: 500;
+}
+
+.log__time {
+  color: var(--text-secondary);
+}
+
+/* Activity + featured product row */
+.dash__grid--feature {
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+}
+
+@media (max-width: 1100px) {
+  .dash__grid--feature {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Featured product: real can on a space / earth backdrop ---------- */
+.featured {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  /* Same navy family as the artwork, so image and text read as one card */
+  background: linear-gradient(180deg, #071437 0%, #08163d 60%, #091a47 100%);
+}
+
+/* Product artwork: its own framed area, the whole can visible, soft fade into the card */
+.featured__stage {
+  position: relative;
+  height: 340px;
+  flex: none;
+  overflow: hidden;
+}
+
+.featured__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+.featured__stage::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 60px;
+  background: linear-gradient(180deg, rgba(8, 22, 61, 0) 0%, #08163d 100%);
+  pointer-events: none;
+}
+
+.featured__body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: var(--s-2) var(--s-5) var(--s-5);
+  text-align: center;
+}
+
+.featured__eyebrow {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 18px;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: rgba(7, 16, 41, 0.7);
+  color: #cfe0ff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.featured__logo {
+  height: 34px;
+  width: auto;
+}
+
+.featured__name {
+  margin: 4px 0 0;
+  color: #fff;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.featured__meta {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.featured__tagline {
+  margin: 2px 0 6px;
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.featured__cta {
+  height: 38px;
+}
+
+/* ---------- Status pills on navy ---------- */
+.dtable th {
+  color: #8fa3d6;
+}
+
+.dtable td {
+  border-color: var(--line);
+}
+
+/* Four KPI tiles in one row, as in the reference; two per row on small screens */
+.welcome .kpis {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 860px) {
+  .welcome .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Hero titles use the same semibold Segoe-style weight as the rest of the UI */
+.moon-hero h2, [class*='hero__title'], .cp__title, .moon__title, .soon-hero__title, .restricted__title, .sub-status__title {
+  font-weight: 700;
+}
+
+/* ---------- Dashboard Moon card: blue planet + rocket artwork ---------- */
+.moon {
+  gap: var(--s-6);
+  background:
+    radial-gradient(1px 1px at 62% 18%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 88% 70%, #cfe9ff, transparent),
+    radial-gradient(1px 1px at 76% 40%, #fff, transparent),
+    radial-gradient(60% 140% at 0% 50%, rgba(47, 140, 255, 0.28), transparent 65%),
+    linear-gradient(180deg, #071233 0%, #050d26 100%);
+}
+
+.moon .ticks {
+  display: none;
+}
+
+.moon__art {
+  width: 200px;
+  height: 200px;
+  margin: 0;
+}
+
+.moon__title {
+  background: linear-gradient(90deg, #ffffff 0%, #8fdcff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.moon__cta {
+  border-color: rgba(127, 212, 255, 0.6);
+  color: #9fe0ff;
+}
+
+.moon__cta:hover {
+  background: rgba(94, 200, 255, 0.1);
+  box-shadow: 0 0 18px rgba(94, 200, 255, 0.3);
+}
+
+@media (max-width: 640px) {
+  .moon {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .moon__art {
+    align-self: center;
+    margin: 0 auto;
+  }
+}

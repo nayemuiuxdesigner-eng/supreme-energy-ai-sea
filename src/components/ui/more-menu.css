@@ -1,0 +1,69 @@
+/* "…" action menu and destructive button — existing tokens only */
+.more {
+  position: relative;
+}
+
+.more__menu {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 6px);
+  right: 0;
+  display: grid;
+  min-width: 160px;
+  padding: 6px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-strong);
+  background: #0b0e13;
+  box-shadow: 0 0 0 1px rgba(94, 200, 255, 0.18), var(--shadow-2);
+  animation: rise-in var(--dur-fast) var(--ease);
+}
+
+.more__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.more__item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.more__item:hover,
+.more__item:focus-visible {
+  outline: none;
+  background: rgba(94, 200, 255, 0.1);
+}
+
+.more__item--danger,
+.more__item--danger svg {
+  color: var(--error);
+}
+
+.more__item--danger:hover,
+.more__item--danger:focus-visible {
+  background: color-mix(in srgb, var(--error) 12%, transparent);
+}
+
+.btn--danger {
+  border: 1px solid var(--error);
+  background: color-mix(in srgb, var(--error) 16%, transparent);
+  color: #fff;
+}
+
+.btn--danger:hover {
+  background: color-mix(in srgb, var(--error) 28%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--error) 30%, transparent);
+}

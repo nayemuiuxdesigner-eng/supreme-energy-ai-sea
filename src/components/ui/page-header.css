@@ -1,0 +1,128 @@
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-6);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-6);
+}
+
+.page-header__text {
+  min-width: 0;
+  max-width: 62ch;
+}
+
+/* Website eyebrow ("PREMIUM ENERGY - MAXIMUM PERFORMANCE") */
+.page-header__eyebrow {
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--brand-teal);
+}
+
+/* Website headline ("SUPREME"): heavy italic with a blue gradient */
+.page-header__title {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 52px;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  background: var(--grad-headline);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.1em; /* keep the italic overhang from clipping */
+}
+
+.page-header__desc {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--text-secondary);
+}
+
+.page-header__actions {
+  display: flex;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+/* ---------- Hero banner (dashboard) ---------- */
+.page-header--hero {
+  position: relative;
+  align-items: flex-end;
+  min-height: 280px;
+  padding: var(--s-10) var(--s-10) var(--s-8);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--line);
+  box-shadow: 0 0 0 1px rgba(63, 169, 245, 0.25), 0 0 40px rgba(63, 169, 245, 0.08);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.92) 34%, rgba(0, 0, 0, 0.35) 58%, rgba(0, 0, 0, 0) 75%),
+    url('/products/Group-42-1.png') right -175px center / auto 205% no-repeat,
+    #000;
+}
+
+.page-header--hero::after {
+  /* soft floor fade, like the hero's rock base */
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.6), transparent);
+  pointer-events: none;
+}
+
+.page-header--hero {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.page-header--hero .page-header__text {
+  max-width: 500px;
+}
+
+.page-header--hero .page-header__actions {
+  margin-top: var(--s-2);
+}
+
+@media (max-width: 1100px) {
+  .page-header--hero {
+    background:
+      linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.9) 45%, rgba(0, 0, 0, 0.4) 75%, rgba(0, 0, 0, 0.1) 100%),
+      url('/products/Group-42-1.png') right -260px center / auto 190% no-repeat,
+      #000;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-header__title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  .page-header__actions {
+    width: 100%;
+  }
+  .page-header__actions > * {
+    flex: 1;
+  }
+  .page-header--hero {
+    min-height: 0;
+    padding: var(--s-6) var(--s-5);
+    border-radius: var(--r-lg);
+    background:
+      linear-gradient(180deg, transparent 0, transparent 190px, #000 270px),
+      url('/products/Group-42-1.png') center -40px / auto 360px no-repeat,
+      #000;
+  }
+  .page-header--hero .page-header__text {
+    padding-top: 200px;
+  }
+}

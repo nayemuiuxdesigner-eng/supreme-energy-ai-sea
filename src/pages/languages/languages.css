@@ -1,0 +1,431 @@
+.lang-default {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(94, 200, 255, 0.45);
+  color: var(--brand-sky);
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
+.lang-detail {
+  border-radius: var(--r-xl);
+}
+
+.lang-detail__name {
+  margin-top: 6px;
+  font-size: 34px;
+  line-height: 42px;
+  font-weight: 800;
+  background: var(--grad-headline);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lang-detail__sub {
+  margin: var(--s-5) 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand-teal);
+}
+
+.brand-lang__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  margin-bottom: var(--s-5);
+  padding-bottom: var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-lang__logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(94, 200, 255, 0.5);
+  box-shadow: 0 0 18px rgba(3, 150, 255, 0.25);
+}
+
+.brand-lang__logo img {
+  width: 70%;
+}
+
+.brand-lang__tag {
+  margin-top: 4px;
+  font-size: 24px;
+  line-height: 32px;
+  font-style: italic;
+  font-weight: 800;
+  color: #fff;
+}
+
+.toolbar .field {
+  min-width: 220px;
+}
+
+/* Flags beside language names */
+.lang-detail__name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-lang__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand-lang__empty {
+  color: var(--text-muted);
+  font-size: 18px;
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* Brand translation workspace */
+.bt-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.bt-cols > section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.bt-col__head {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-text-th, #8fa3d6);
+}
+.bt-orig {
+  padding: 12px 14px;
+  border: 1px solid var(--c-line-soft, rgba(31, 72, 112, 0.3));
+  border-radius: 12px;
+  background: var(--c-tile, rgba(0, 40, 88, 0.5));
+}
+.bt-orig__label {
+  margin: 0;
+  font-size: 12px;
+  color: var(--c-text-3, #8796bd);
+}
+.bt-orig__value {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.bt-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+@media (max-width: 720px) {
+  .bt-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Figma "Languages" screens */
+.bl-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.bl-split--content {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+}
+.bl-panel {
+  padding: 12px;
+  border: 1px solid var(--c-line, #022357);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.015);
+  min-width: 0;
+}
+.bl-inner {
+  padding: 12px;
+  border: 1px solid var(--c-line-soft);
+  border-radius: 12px;
+  background: rgba(1, 10, 34, 0.5);
+}
+.bl-inner--form {
+  padding: 0;
+}
+.bl-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+}
+.bl-sub {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--c-text-2);
+}
+.bl-list {
+  display: flex;
+  flex-direction: column;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bl-lang {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--c-line-soft);
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+.bl-lang:hover,
+.bl-lang.is-active {
+  background: rgba(47, 107, 255, 0.1);
+}
+.bl-lang__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.bl-lang__name {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+}
+.bl-lang__native {
+  color: var(--c-text-2);
+  font-weight: 400;
+}
+.bl-lang__meta {
+  font-size: 11px;
+  color: var(--c-text-3);
+}
+.bl-list--radio .bl-lang {
+  padding: 12px;
+}
+.bl-radio {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--c-line-field);
+  border-radius: 50%;
+  color: #fff;
+}
+.bl-radio.is-on {
+  border-color: var(--c-primary);
+  background: var(--c-primary);
+}
+.bl-radio svg {
+  width: 12px;
+  height: 12px;
+}
+.bl-chip {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid var(--c-line-field);
+  border-radius: 999px;
+  font-size: 11px;
+  color: #fff;
+}
+.bl-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+.bl-detail__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--c-line-soft);
+  border-radius: 12px;
+  font-size: 26px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #5ec8ff, #2f6bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bl-detail__name .flag {
+  -webkit-text-fill-color: initial;
+}
+.bl-detail__sub {
+  margin: -4px 0 0 4px;
+  font-size: 11px;
+  color: var(--c-text-2);
+}
+.bl-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.bl-facts > div {
+  padding: 12px;
+  border: 1px solid var(--c-line-soft);
+  border-radius: 10px;
+  background: rgba(1, 10, 34, 0.5);
+}
+.bl-facts dt {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--c-text-3);
+}
+.bl-facts dd {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #fff;
+}
+.bl-detail__targets {
+  margin: 4px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #19e1cd;
+}
+.bl-products {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bl-products li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--c-line-soft);
+}
+.bl-products li:last-child {
+  border-bottom: 0;
+}
+.bl-products b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+.bl-products small {
+  font-size: 11px;
+  color: var(--c-text-3);
+}
+.bl-products--boxed {
+  border: 1px solid var(--c-line-soft);
+  border-radius: 10px;
+  padding: 4px 12px;
+  background: rgba(1, 10, 34, 0.4);
+}
+.bl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+.bl-form__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--c-line-soft);
+}
+.bl-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+}
+.bl-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 4px 4px;
+}
+.bl-foot__right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 1100px) {
+  .bl-split,
+  .bl-split--content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .bl-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Language Details — Figma: name + script line share one box; button sits bottom-right */
+.bl-detail {
+  align-self: stretch;
+  gap: 12px;
+}
+.bl-detail__box {
+  padding: 12px 14px;
+  border: 1px solid var(--c-line-soft);
+  border-radius: 12px;
+  background: rgba(1, 10, 34, 0.5);
+}
+.bl-detail__box .bl-detail__name {
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  font-size: 22px;
+  line-height: 1.2;
+}
+.bl-detail__box .bl-detail__sub {
+  margin: 12px 0 0;
+  font-size: 11px;
+  color: var(--c-text-2);
+}
+.bl-actions {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.bl-split {
+  align-items: stretch;
+}
+
+/* "Language Details" chip hugs its text (Figma) instead of stretching across the panel */
+.bl-chip {
+  align-self: flex-start;
+  padding: 4px 11px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+}

@@ -1,0 +1,63 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.logo-lockup {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 1;
+  object-fit: contain;
+}
+
+.logo-mark {
+  flex: none;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(47, 123, 255, 0.25));
+}
+
+.logo__type {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.logo__name {
+  font-family: var(--font-brand);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.logo__product {
+  font-family: var(--font-brand);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #3b8cff, var(--brand-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo__reg {
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 600;
+  vertical-align: top;
+  margin-left: 2px;
+  color: var(--text-secondary);
+  -webkit-text-fill-color: var(--text-secondary);
+}

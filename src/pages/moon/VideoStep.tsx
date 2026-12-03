@@ -1,0 +1,396 @@
+import { useRef, useState } from 'react';
+import { ArrowRight, Check, Download, Info, Pencil, RefreshCw, Sparkles } from '../../components/icons';
+import { FormAlert, Segmented } from '../../components/ui/Misc';
+import { Modal } from '../../components/ui/Modal';
+import { SelectField, TextArea, TextField } from '../../components/ui/Field';
+import { StatusPill } from '../../components/ui/StatusPill';
+import { useToast } from '../../components/ui/toastContext';
+import type { Campaign, VideoSettings, VideoTemplateId } from '../../app/store';
+import { DURATIONS, STATUS_TONE, TEMPLATE_ART } from '../../lib/moon';
+import { pickMime, RATIO_IDS, RATIOS, templateById, VIDEO_TEMPLATES, type RatioId } from '../../lib/moonVideo';
+import { CanPreview, FIGMA_ART, formatTime, saveBlob, slug, usePoster, useVideoUrl, VideoPlayer } from './shared';
+import { Swatches } from './SetupSteps';
+import { TemplateGrid } from './Templates';
+import { BackButton, NextButton, PanelHead, StepFooter, type WizardProps } from './Wizard';
+
+const formatOptions = RATIO_IDS.map((id) => ({ value: id, label: `${RATIOS[id].label} · ${id}` }));
+const durationOptions = DURATIONS.map((d) => ({ value: String(d), label: `${d} seconds` }));
+
+/** Builds a starting prompt from the campaign details (a writing helper — not an AI service) */
+function draftPrompt(c: Campaign) {
+  const brand = c.can.brandName || c.brandName || 'our brand';
+  const tpl = templateById(c.video.template);
+  return `Create a ${c.video.duration}-second ${c.type.toLowerCase()} video for ${brand}. Style: ${tpl.name} — ${tpl.description} Show the ${c.can.template} can in colour ${c.can.color.toUpperCase()} with the brand logo. Headline: “${c.video.headline}”.${c.can.tagline ? ` Tagline: “${c.can.tagline}”.` : ''} Cinematic lighting, moon backdrop, energetic mood.`.slice(0, 1000);
+}
+
+/* ------------------------------------------------------------------ Step 3 · Video Template */
+
+export function VideoStep({ c, media, update, persist, go, gen, generate }: WizardProps) {
+  const [device, setDevice] = useState<'wide' | 'tall'>(c.video.format === '9:16' || c.video.format === '4:5' ? 'tall' : 'wide');
+  const [aiNotice, setAiNotice] = useState(false);
+  const setVideo = (p: Partial<VideoSettings>) => update((cur) => ({ video: { ...cur.video, ...p } }));
+  const prompt = c.video.approach === 'prompt';
+  const previewRatio: RatioId = device === 'tall' ? (c.video.format === '4:5' ? '4:5' : '9:16') : c.video.format === '1:1' ? '1:1' : '16:9';
+
+  const onGenerate = () => (prompt ? setAiNotice(true) : generate());
+  // The client's uploaded sample video is the Moon Journey preview
+  const sample = c.video.template === 'journey' ? FIGMA_ART.video : undefined;
+
+  return (
+    <>
+      <div className="mm-cols">
+        <section className="mm-panel">
+          <PanelHead title="Choose a Video Template" step={3} />
+
+          <Segmented<VideoSettings['approach']>
+            label="Creative approach"
+            value={c.video.approach}
+            onChange={(approach) => setVideo({ approach })}
+            options={[
+              { value: 'template', label: 'Video Template' },
+              { value: 'prompt', label: 'Custom AI Prompt' },
+            ]}
+          />
+
+          <TemplateGrid params={media.params} duration={c.video.duration} selected={c.video.template} onSelect={(template) => setVideo({ template })} />
+
+          <div className="mm-box">
+            <h3 className="mm-dot">Template Customization</h3>
+            <hr className="mm-rule" />
+            <div className="mm-custom">
+              <TextField label="Video Headline" value={c.video.headline} maxLength={60} onChange={(e) => setVideo({ headline: e.target.value })} />
+              <SelectField label="Video Format" value={c.video.format} onChange={(e) => { const f = e.target.value as RatioId; setVideo({ format: f }); setDevice(f === '9:16' || f === '4:5' ? 'tall' : 'wide'); }} options={formatOptions} />
+              <SelectField label="Video Duration" value={String(c.video.duration)} onChange={(e) => setVideo({ duration: Number(e.target.value) })} options={durationOptions} />
+            </div>
+          </div>
+
+          <div className="mm-box">
+            <div className="mm-box__head">
+              <h3 className="mm-dot">Customize With AI Prompt</h3>
+              <span className="mm-ai">
+                <Sparkles aria-hidden="true" /> AI service not connected
+              </span>
+            </div>
+            <hr className="mm-rule" />
+            <TextArea label="Video Prompt" optional={!prompt} rows={4} maxLength={1000} value={c.video.prompt} onChange={(e) => setVideo({ prompt: e.target.value })} placeholder="Describe the video you want, e.g. a cinematic product reveal on a rocky surface with a full moon." hint={`${c.video.prompt.length}/1,000`} />
+            <div className="mm-box__row">
+              <p className="mm-note">
+                <i aria-hidden="true" /> You can generate a video using your selected template without adding a custom prompt.
+              </p>
+              <button type="button" className="mm-btn mm-btn--sm" onClick={() => setVideo({ prompt: draftPrompt(c) })}>
+                <Pencil aria-hidden="true" /> Help me write a prompt
+              </button>
+            </div>
+          </div>
+
+          {gen.error && (
+            <FormAlert tone="error" title="The video could not be generated">
+              {gen.error}
+            </FormAlert>
+          )}
+
+          <div className="mm-actions">
+            {c.versions.length > 0 && (
+              <button type="button" className="mm-btn" onClick={() => go(3, 'review')}>
+                View generated video
+              </button>
+            )}
+            <button type="button" className="btn btn--primary" onClick={onGenerate} disabled={!media.params || gen.running || !pickMime() || (prompt && !c.video.prompt.trim())}>
+              Generate Video <Sparkles aria-hidden="true" />
+            </button>
+          </div>
+        </section>
+
+        <aside className="mm-panel mm-side">
+          <div className="mm-side__head">
+            <h2 className="mm-panel__title">Video Preview</h2>
+            <div className="mm-devices" role="radiogroup" aria-label="Preview shape">
+              <button type="button" role="radio" aria-checked={device === 'wide'} className={device === 'wide' ? 'is-active' : ''} onClick={() => setDevice('wide')} aria-label="Wide preview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="3" y="4.5" width="18" height="12" rx="2" /><path d="M9 20h6M12 16.5V20" /></svg>
+              </button>
+              <button type="button" role="radio" aria-checked={device === 'tall'} className={device === 'tall' ? 'is-active' : ''} onClick={() => setDevice('tall')} aria-label="Tall preview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="7" y="3" width="10" height="18" rx="2.5" /></svg>
+              </button>
+            </div>
+          </div>
+          {sample ? (
+            <video className="mm-sample" src={sample} controls autoPlay muted loop playsInline />
+          ) : media.params ? (
+            <VideoPlayer params={media.params} ratio={previewRatio} />
+          ) : (
+            <p className="muted">{media.error || 'Preparing your can…'}</p>
+          )}
+          <p className="small muted">Selected: {templateById(c.video.template).name}</p>
+          {sample && <p className="small muted">Sample video. Generate Video draws this template with your own can and headline.</p>}
+        </aside>
+      </div>
+
+      <StepFooter left={<BackButton onClick={() => go(2)} />}>
+        <NextButton
+          onClick={() => {
+            persist({ step: Math.max(c.step, 3) });
+            go(4);
+          }}
+        >
+          Save &amp; Next
+        </NextButton>
+      </StepFooter>
+
+      {aiNotice && (
+        <Modal
+          open
+          onClose={() => setAiNotice(false)}
+          title="AI video generation isn’t connected"
+          subtitle="Your prompt is saved with the campaign."
+          footer={
+            <>
+              <button type="button" className="btn btn--secondary" onClick={() => setAiNotice(false)}>
+                Close
+              </button>
+              <button
+                type="button"
+                className="btn btn--primary"
+                onClick={() => {
+                  setAiNotice(false);
+                  setVideo({ approach: 'template' });
+                  generate();
+                }}
+              >
+                Generate from template instead
+              </button>
+            </>
+          }
+        >
+          <p className="muted">
+            Creating a video from a written prompt needs an AI video service, which hasn’t been connected to this platform yet. No video was generated from your prompt. You can generate one now from the “{templateById(c.video.template).name}” template with your can, logo and headline.
+          </p>
+        </Modal>
+      )}
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ Generating */
+
+const STATUSES = ['Preparing campaign assets', 'Applying brand identity', 'Generating video scenes', 'Rendering final video', 'Video ready'];
+
+export function GeneratingView({ c, media, gen, cancelGeneration }: WizardProps) {
+  const p = gen.progress;
+  const at = p >= 1 ? 4 : p >= 0.8 ? 3 : p >= 0.12 ? 2 : p >= 0.03 ? 1 : 0;
+  return (
+    <section className="mm-panel mm-gen" aria-live="polite">
+      <div className="mm-gen__art" style={{ '--sw': c.can.color } as React.CSSProperties}>
+        <span className="mm-gen__ring" aria-hidden="true" />
+        <CanPreview can={media.can} className="mm-gen__can" />
+      </div>
+      <h2 className="mm-gen__title">{STATUSES[at]}…</h2>
+      <p className="mm-gen__sub">
+        “{templateById(c.video.template).name}” · {c.video.duration} seconds · {RATIOS[c.video.format].label} ({c.video.format})
+      </p>
+      <div className="mm-gen__bar">
+        <span className="mm-meter" role="progressbar" aria-valuenow={Math.round(p * 100)} aria-valuemin={0} aria-valuemax={100}>
+          <span style={{ width: `${p * 100}%` }} />
+        </span>
+        <strong>{Math.round(p * 100)}%</strong>
+      </div>
+      <ol className="mm-gen__list">
+        {STATUSES.map((s, i) => (
+          <li key={s} className={i < at ? 'is-done' : i === at ? 'is-now' : ''}>
+            <span>{i < at ? <Check aria-hidden="true" /> : i + 1}</span>
+            {s}
+          </li>
+        ))}
+      </ol>
+      <p className="small muted">
+        <Info aria-hidden="true" className="mm-inline" /> The video is rendered in this browser from the template, so it takes about as long as the video plays. Please keep this tab open.
+      </p>
+      <button type="button" className="mm-btn" onClick={cancelGeneration}>
+        Cancel
+      </button>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ Generated video review */
+
+export function ReviewVideoView({ c, media, update, persist, go, generate }: WizardProps) {
+  const toast = useToast();
+  const selected = c.versions.find((v) => v.version === c.approvedVersion) ?? c.versions[0];
+  const video = useVideoUrl(c.id, selected.version);
+  const poster = usePoster(media.params, selected.ratio);
+
+  return (
+    <>
+      <div className="mm-cols">
+        <section className="mm-panel">
+          <PanelHead title={`Version ${selected.version}`} step={3} />
+          <div className="mm-video">
+            {video.url ? (
+              <video key={video.url} src={video.url} poster={poster} controls playsInline style={{ aspectRatio: `${RATIOS[selected.ratio].w} / ${RATIOS[selected.ratio].h}` }} />
+            ) : (
+              <p className="muted">{video.loading ? 'Loading video…' : 'This video file is no longer stored in this browser. Regenerate it to watch or download it.'}</p>
+            )}
+          </div>
+          <div className="mm-actions mm-actions--wrap">
+            <button
+              type="button"
+              className="mm-btn"
+              onClick={() => {
+                persist({ status: 'Editing' });
+                go(3, 'edit');
+              }}
+            >
+              <Pencil aria-hidden="true" /> Edit Video
+            </button>
+            <button type="button" className="mm-btn" onClick={generate} disabled={!media.params}>
+              <RefreshCw aria-hidden="true" /> Regenerate Video
+            </button>
+            <button
+              type="button"
+              className="mm-btn"
+              disabled={!video.blob}
+              onClick={() => {
+                saveBlob(video.blob!, `${slug(c.name)}-v${selected.version}.${selected.ext}`);
+                toast({ tone: 'success', title: 'Video downloaded', text: 'Saved to your device — nothing was published.' });
+              }}
+            >
+              <Download aria-hidden="true" /> Download Video
+            </button>
+          </div>
+        </section>
+
+        <aside className="mm-panel mm-side">
+          <h2 className="mm-panel__title">Video Details</h2>
+          <dl className="mm-kv">
+            <div><dt>Status</dt><dd><StatusPill tone={STATUS_TONE[c.status]}>{c.status}</StatusPill></dd></div>
+            <div><dt>Duration</dt><dd>{formatTime(selected.duration)}</dd></div>
+            <div><dt>Format</dt><dd>{RATIOS[selected.ratio].label} ({selected.ratio}) · {selected.ext.toUpperCase()}</dd></div>
+            <div><dt>Template</dt><dd>{selected.template}</dd></div>
+            <div><dt>Headline</dt><dd>{selected.headline}</dd></div>
+            <div><dt>Brand</dt><dd>{c.brandName || '—'}</dd></div>
+            <div><dt>Product</dt><dd>{media.product?.name ?? `${c.can.template[0].toUpperCase()}${c.can.template.slice(1)} can`}</dd></div>
+          </dl>
+          {c.versions.length > 1 && (
+            <>
+              <h3 className="mm-dot">Versions</h3>
+              <ul className="mm-versions">
+                {c.versions.map((v) => (
+                  <li key={v.version}>
+                    <button type="button" className={v.version === selected.version ? 'is-active' : ''} onClick={() => update({ approvedVersion: v.version })}>
+                      <strong>Version {v.version}</strong>
+                      <span>{v.template} · {v.ratio} · {formatTime(v.duration)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <p className="small muted">The selected version is the one used in your campaign.</p>
+            </>
+          )}
+        </aside>
+      </div>
+
+      <StepFooter left={<BackButton onClick={() => go(3)} />}>
+        <button
+          type="button"
+          className="btn btn--primary"
+          onClick={() => {
+            persist({ approvedVersion: selected.version, step: Math.max(c.step, 3) });
+            go(4);
+          }}
+        >
+          Continue to Campaign Messages <ArrowRight aria-hidden="true" />
+        </button>
+      </StepFooter>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ Video editor */
+
+export function EditorView({ c, media, update, persist, go, generate }: WizardProps) {
+  const toast = useToast();
+  const original = useRef({ video: c.video, can: c.can });
+  const [replay, setReplay] = useState(0);
+  const setVideo = (p: Partial<VideoSettings>) => update((cur) => ({ video: { ...cur.video, ...p } }));
+  const dirty = JSON.stringify(original.current) !== JSON.stringify({ video: c.video, can: c.can });
+  const back = () => go(3, c.versions.length ? 'review' : null);
+
+  return (
+    <>
+      <div className="mm-cols mm-cols--editor">
+        <section className="mm-panel">
+          <div className="mm-panel__head">
+            <h2 className="mm-panel__title">Preview</h2>
+            <button type="button" className="mm-btn mm-btn--sm" onClick={() => setReplay((n) => n + 1)}>
+              <RefreshCw aria-hidden="true" /> Preview Changes
+            </button>
+          </div>
+          <div className="mm-video mm-video--live">{media.params ? <VideoPlayer key={replay} params={media.params} ratio={c.video.format} /> : <p className="muted">{media.error || 'Preparing…'}</p>}</div>
+          <p className="small muted">This is a live preview of your edits. Use Regenerate Video to create the new file; earlier versions are kept.</p>
+        </section>
+
+        <aside className="mm-panel mm-side">
+          <h2 className="mm-panel__title">Creative Editing</h2>
+          <div className="form-grid">
+            <TextField className="span-2" label="Headline" value={c.video.headline} maxLength={60} onChange={(e) => setVideo({ headline: e.target.value })} />
+            <TextField className="span-2" label="Text overlay (tagline)" value={c.can.tagline} maxLength={40} onChange={(e) => update((cur) => ({ can: { ...cur.can, tagline: e.target.value } }))} />
+            <SelectField className="span-2" label="Video Template" value={c.video.template} onChange={(e) => setVideo({ template: e.target.value as VideoTemplateId })} options={VIDEO_TEMPLATES.map((t) => ({ value: t.id, label: t.name, }))} />
+            <SelectField label="Format" value={c.video.format} onChange={(e) => setVideo({ format: e.target.value as RatioId })} options={formatOptions} />
+            <SelectField label="Duration" value={String(c.video.duration)} onChange={(e) => setVideo({ duration: Number(e.target.value) })} options={durationOptions} />
+            <div className="span-2">
+              <p className="field__label">Brand logo placement (title card)</p>
+              <Segmented<VideoSettings['logoPosition']>
+                label="Logo placement"
+                value={c.video.logoPosition}
+                onChange={(logoPosition) => setVideo({ logoPosition })}
+                options={[
+                  { value: 'top', label: 'Top' },
+                  { value: 'center', label: 'Middle' },
+                  { value: 'bottom', label: 'Lower' },
+                ]}
+              />
+            </div>
+            <div className="span-2">
+              <p className="field__label">Can colour (also sets the effects colour)</p>
+              <Swatches value={c.can.color} onChange={(color) => update((cur) => ({ can: { ...cur.can, color } }))} />
+            </div>
+            <TextArea className="span-2" label="Video prompt" optional rows={3} maxLength={1000} value={c.video.prompt} onChange={(e) => setVideo({ prompt: e.target.value })} hint="Saved with the campaign for an AI video service — it does not change the template video." />
+          </div>
+          <img className="mm-side__art" src={TEMPLATE_ART[c.video.template]} alt="" />
+        </aside>
+      </div>
+
+      <StepFooter
+        left={
+          <button
+            type="button"
+            className="mm-btn"
+            onClick={() => {
+              persist({ video: original.current.video, can: original.current.can, status: c.versions.length ? 'Ready for Review' : 'Draft' });
+              back();
+            }}
+          >
+            Cancel Editing
+          </button>
+        }
+      >
+        <button
+          type="button"
+          className="mm-btn"
+          disabled={!dirty}
+          onClick={() => {
+            persist({ status: c.versions.length ? 'Ready for Review' : 'Draft' });
+            original.current = { video: c.video, can: c.can };
+            toast({ tone: 'success', title: 'Changes saved', text: 'Regenerate the video to apply them to the file.' });
+            back();
+          }}
+        >
+          Save Changes
+        </button>
+        <button type="button" className="btn btn--primary" onClick={generate} disabled={!media.params}>
+          Regenerate Video <Sparkles aria-hidden="true" />
+        </button>
+      </StepFooter>
+    </>
+  );
+}

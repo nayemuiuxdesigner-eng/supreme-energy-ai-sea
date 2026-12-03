@@ -1,0 +1,601 @@
+/*
+ * Pre-dashboard screens reuse the app shell background (.shell), the header
+ * logo lockup and the dashboard's panel cards, at a compact, form-first scale.
+ */
+.auth-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header — mirrors the app top bar */
+.auth-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  height: 64px;
+  padding: 0 var(--s-8);
+  background: rgba(0, 0, 0, 0.82);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+}
+
+.auth-top__logo {
+  border-radius: var(--r-sm);
+}
+
+/* ================================================================
+   Sign-in family — form first, compact framed visual beside it
+   ================================================================ */
+.auth-main {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 380px);
+  justify-content: center;
+  align-items: center;
+  gap: var(--s-12);
+  flex: 1;
+  width: 100%;
+  padding: var(--s-10) var(--s-8);
+  outline: none;
+  animation: rise-in var(--dur-base) var(--ease);
+}
+
+.auth-card {
+  width: 100%;
+  padding: var(--s-8);
+  border-radius: var(--r-xl);
+}
+
+/* ---------- Product visual ---------- */
+.pv {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: #020305;
+  box-shadow: 0 0 0 1px rgba(63, 169, 245, 0.22), 0 0 40px rgba(63, 169, 245, 0.08);
+}
+
+.pv__stage {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Gentle animated atmosphere: blue · cyan · green with a touch of yellow */
+.pv__atmos {
+  position: absolute;
+  inset: -30%;
+  z-index: -3;
+  background:
+    radial-gradient(28% 30% at 28% 38%, rgba(3, 150, 255, 0.75), transparent 70%),
+    radial-gradient(26% 28% at 74% 34%, rgba(61, 220, 111, 0.6), transparent 70%),
+    radial-gradient(22% 22% at 52% 18%, rgba(1, 196, 253, 0.55), transparent 70%),
+    radial-gradient(18% 16% at 62% 70%, rgba(224, 181, 26, 0.32), transparent 70%),
+    #020509;
+  filter: saturate(1.15);
+  animation: pv-drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes pv-drift {
+  0% { transform: translate(-3%, -2%) rotate(0deg) scale(1); }
+  50% { transform: translate(2%, 2%) rotate(6deg) scale(1.05); }
+  100% { transform: translate(4%, -3%) rotate(-4deg) scale(1.02); }
+}
+
+/* Neon light streaks, as on the website hero */
+.pv__rays {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(122deg, transparent 30%, rgba(94, 200, 255, 0.55) 30.4%, transparent 31.6%),
+    linear-gradient(122deg, transparent 35%, rgba(3, 150, 255, 0.3) 35.2%, transparent 36%),
+    linear-gradient(58deg, transparent 66%, rgba(61, 220, 111, 0.45) 66.3%, transparent 67.4%);
+  opacity: 0.8;
+  animation: pv-rays 7s ease-in-out infinite alternate;
+}
+
+@keyframes pv-rays {
+  from { opacity: 0.45; }
+  to { opacity: 0.9; }
+}
+
+/* Drifting light particles */
+.pv__particles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.pv__particles i {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  background: var(--p);
+  box-shadow: 0 0 8px var(--p);
+  opacity: 0;
+  animation: pv-rise linear infinite;
+}
+
+@keyframes pv-rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 0.8; }
+  85% { opacity: 0.6; }
+  100% { transform: translate(14px, -360px); opacity: 0; }
+}
+
+/* Glowing floor under the cans */
+.pv__floor {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  width: 260px;
+  height: 34px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(1, 196, 253, 0.55), rgba(3, 150, 255, 0.15) 60%, transparent);
+  filter: blur(6px);
+}
+
+/* Floating cans (real client artwork) */
+.pv__can {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  width: auto;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.7));
+  user-select: none;
+}
+
+.pv__can--front {
+  z-index: 2;
+  height: 250px;
+  margin-left: -47px;
+  animation: pv-float 6s ease-in-out infinite;
+}
+
+.pv__can--left,
+.pv__can--right {
+  z-index: 1;
+  height: 196px;
+  bottom: 54px;
+  opacity: 0.92;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.7)) brightness(0.82);
+}
+
+.pv__can--left {
+  margin-left: -150px;
+  transform: rotate(-8deg);
+  animation: pv-float-l 7s ease-in-out infinite;
+}
+
+.pv__can--right {
+  margin-left: 70px;
+  transform: rotate(8deg);
+  animation: pv-float-r 7.5s ease-in-out infinite;
+}
+
+@keyframes pv-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+@keyframes pv-float-l {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-8px) rotate(-6deg); }
+}
+
+@keyframes pv-float-r {
+  0%, 100% { transform: translateY(-6px) rotate(8deg); }
+  50% { transform: translateY(2px) rotate(10deg); }
+}
+
+/* Soft reflection sweeping across the scene */
+.pv__sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.1) 48%, rgba(255, 255, 255, 0.02) 54%, transparent 60%);
+  transform: translateX(-100%);
+  animation: pv-sweep 9s ease-in-out infinite;
+}
+
+@keyframes pv-sweep {
+  0%, 55% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Short, secondary promotional copy */
+.pv__copy {
+  display: grid;
+  gap: 6px;
+  padding: var(--s-5) var(--s-6) var(--s-6);
+  border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+}
+
+.pv__copy .eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.pv__title {
+  font-size: 20px;
+  line-height: 24px;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  background: var(--grad-headline);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.1em;
+}
+
+.pv__text {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--text-secondary);
+}
+
+/* ================================================================
+   Hero variant (login, sign up) — large lit visual left, form card right
+   ================================================================ */
+.auth-main.auth-main--hero {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  justify-content: stretch;
+  align-items: stretch;
+  gap: var(--s-8);
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--s-8);
+}
+
+.auth-visual {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100vh - 64px - 64px);
+  padding: var(--s-10);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 0 0 1px rgba(63, 169, 245, 0.28), 0 0 50px rgba(63, 169, 245, 0.1);
+  background:
+    radial-gradient(70% 55% at 18% 30%, rgba(3, 150, 255, 0.55), transparent 70%),
+    radial-gradient(60% 50% at 88% 28%, rgba(61, 220, 111, 0.42), transparent 70%),
+    radial-gradient(50% 40% at 55% 0%, rgba(1, 196, 253, 0.35), transparent 70%),
+    url('/products/Group-42-1.png') center 12% / auto 82% no-repeat,
+    #000;
+  background-blend-mode: screen, screen, screen, normal, normal;
+}
+
+.auth-visual::after {
+  /* legibility fade under the copy */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.88) 72%, #000 100%);
+}
+
+.auth-visual__copy {
+  display: grid;
+  gap: 10px;
+  max-width: 520px;
+}
+
+.auth-visual__title {
+  font-size: clamp(34px, 3.4vw, 50px);
+  line-height: 1.06;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: var(--grad-headline);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.1em;
+}
+
+.auth-visual__text {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-secondary);
+}
+
+.auth-visual__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-5);
+  margin-top: var(--s-3);
+}
+
+.auth-visual__features li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--c);
+}
+
+/* Same round glowing icon as the dashboard KPIs */
+.auth-visual__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--c);
+  background: color-mix(in srgb, var(--c) 8%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 40%, transparent);
+}
+
+.auth-visual__icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.auth-card.auth-card--hero {
+  align-self: center;
+  justify-self: center;
+  max-width: 520px;
+  padding: var(--s-10);
+}
+
+@media (max-width: 1023px) {
+  .auth-main.auth-main--hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+    padding: var(--s-5);
+  }
+  .auth-visual {
+    min-height: 300px;
+    padding: var(--s-6);
+    background-size: auto, auto, auto, auto 120%, auto;
+    background-position: 0 0, 0 0, 0 0, center 20%, 0 0;
+  }
+  .auth-visual__title {
+    font-size: 30px;
+  }
+  .auth-visual__text,
+  .auth-visual__features {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .auth-main.auth-main--hero {
+    padding: var(--s-4);
+    gap: var(--s-4);
+  }
+  .auth-visual {
+    min-height: 210px;
+    padding: var(--s-5);
+    border-radius: var(--r-lg);
+    background-size: auto, auto, auto, auto 115%, auto;
+    background-position: 0 0, 0 0, 0 0, center 0, 0 0;
+  }
+  .auth-visual__title {
+    font-size: 24px;
+  }
+  .auth-visual__copy .eyebrow {
+    display: none;
+  }
+  .auth-card.auth-card--hero {
+    padding: var(--s-6) var(--s-5);
+  }
+}
+
+/* ================================================================
+   Onboarding + subscription — compact, centered
+   ================================================================ */
+.onb-main {
+  display: grid;
+  gap: var(--s-5);
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--s-6) var(--s-8) var(--s-12);
+  outline: none;
+  animation: rise-in var(--dur-base) var(--ease);
+}
+
+.onb-main > * {
+  min-width: 0;
+}
+
+.onb-progress {
+  display: grid;
+  gap: 12px;
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-lg);
+}
+
+.onb-account {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--success);
+  min-width: 0;
+}
+
+.onb-account svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+.onb-account span {
+  color: var(--text-muted);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.onb-intro {
+  display: grid;
+  gap: 4px;
+}
+
+.onb-intro .eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+/* Page title — same italic gradient as dashboard titles, at form scale */
+.onb-title {
+  font-size: 28px;
+  line-height: 34px;
+  font-style: italic;
+  font-weight: 900;
+  background: var(--grad-headline);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.1em;
+  width: max-content;
+  max-width: 100%;
+}
+
+.onb-desc {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.onb-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--s-5);
+  align-items: start;
+}
+
+.onb-layout--full {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.onb-content,
+.onb-aside {
+  min-width: 0;
+}
+
+.onb-aside {
+  position: sticky;
+  top: 84px;
+}
+
+/* ================================================================
+   Responsive
+   ================================================================ */
+@media (max-width: 1100px) {
+  .auth-main {
+    grid-template-columns: minmax(0, 420px) minmax(0, 340px);
+    gap: var(--s-8);
+  }
+  .pv__stage {
+    height: 300px;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Tablet & mobile: form first, compact visual below */
+  .auth-main {
+    grid-template-columns: minmax(0, 480px);
+    gap: var(--s-5);
+    align-items: start;
+    padding: var(--s-6) var(--s-5) var(--s-10);
+  }
+  .pv {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .pv__stage {
+    flex: 0 0 46%;
+    height: 170px;
+  }
+  .pv__can--front { height: 132px; margin-left: -25px; bottom: 22px; }
+  .pv__can--left,
+  .pv__can--right { height: 104px; bottom: 28px; }
+  .pv__can--left { margin-left: -82px; }
+  .pv__can--right { margin-left: 36px; }
+  .pv__floor { width: 150px; bottom: 12px; }
+  .pv__copy {
+    align-content: center;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    padding: var(--s-4);
+  }
+  .pv__title {
+    font-size: 16px;
+    line-height: 20px;
+  }
+  .onb-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .onb-aside {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .auth-top {
+    height: 56px;
+    padding: 0 var(--s-4);
+  }
+  .auth-top__demo {
+    display: none;
+  }
+  .auth-main {
+    padding: var(--s-4) var(--s-4) var(--s-8);
+    gap: var(--s-4);
+  }
+  .auth-card {
+    padding: var(--s-6) var(--s-5);
+    border-radius: var(--r-lg);
+  }
+  .pv {
+    border-radius: var(--r-lg);
+  }
+  .pv__stage {
+    flex-basis: 42%;
+    height: 140px;
+  }
+  .pv__can--front { height: 110px; margin-left: -21px; bottom: 18px; }
+  .pv__can--left,
+  .pv__can--right { height: 86px; bottom: 24px; }
+  .pv__can--left { margin-left: -66px; }
+  .pv__can--right { margin-left: 30px; }
+  .pv__text {
+    display: none;
+  }
+  .onb-main {
+    padding: var(--s-4) var(--s-4) var(--s-10);
+    gap: var(--s-4);
+  }
+  .onb-progress {
+    padding: var(--s-3) var(--s-4);
+  }
+  .onb-title {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}

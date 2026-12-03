@@ -1,0 +1,199 @@
+/* Platform dropdown — client design (Figma "05 Add Product — DroPdowm"): navy panel, 40px rows, outlined selection */
+.rich-select__control {
+  position: relative;
+}
+
+.rich-select__button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rich-select__button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.rich-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #fff;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rich-select__value.is-placeholder {
+  color: var(--c-text-3);
+}
+
+.rich-select__chev {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--c-text-2);
+  transition: transform 160ms ease;
+}
+
+.rich-select__button[aria-expanded='true'] {
+  border-color: var(--c-primary);
+}
+
+.rich-select__button[aria-expanded='true'] .rich-select__chev {
+  transform: rotate(180deg);
+}
+
+.field.has-error .rich-select__button {
+  border-color: var(--c-error);
+}
+
+.rich-select__panel {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  min-width: 200px;
+  padding: 4px;
+  border: 0.5px solid #023a91;
+  border-radius: 8px;
+  background: #011432;
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.45),
+    0 2px 2.3px rgba(154, 150, 150, 0.04),
+    0 0 24px rgba(37, 99, 255, 0.12);
+  animation: rise-in 140ms ease;
+}
+
+.rich-select__list {
+  display: grid;
+  gap: 0;
+  max-height: 248px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.rich-select__list:focus {
+  outline: none;
+}
+
+.rich-select__opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--c-text-3);
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 100ms ease, color 100ms ease;
+}
+
+.rich-select__opt.is-active {
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+}
+
+.rich-select__opt[aria-selected='true'] {
+  border-color: #061c3e;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font-weight: 500;
+}
+
+.rich-select__opt.is-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.rich-select__opt-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rich-select__divider {
+  height: 0;
+  margin: 4px 0;
+  border-top: 1px solid var(--c-line);
+}
+
+.rich-select__action {
+  color: #fff;
+}
+
+.rich-select__action svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.rich-select__action.is-active {
+  background: rgba(47, 107, 255, 0.14);
+}
+
+/* The list is portalled to <body> with fixed coordinates (set in RichSelect.tsx) */
+.rich-select__panel {
+  box-sizing: border-box;
+}
+.rich-select__list {
+  max-height: var(--rs-max, 248px);
+}
+
+/* Multi-select: chips in the field, tick boxes in the list */
+.multi__button {
+  height: auto;
+  min-height: 46px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.multi__value {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.multi__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border: 1px solid var(--c-line-field, #04396f);
+  border-radius: 999px;
+  background: rgba(47, 107, 255, 0.12);
+  color: #fff;
+  font-size: 13px;
+}
+.multi__check {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  border: 1px solid var(--c-line-field, #04396f);
+  border-radius: 5px;
+  background: #061c3e;
+  color: #fff;
+}
+.multi__check.is-on {
+  border-color: transparent;
+  background: var(--g-primary, linear-gradient(90deg, #1d4ed8, #2f6bff));
+}
+.multi__check svg {
+  width: 12px;
+  height: 12px;
+}

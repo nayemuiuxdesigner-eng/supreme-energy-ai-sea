@@ -1,0 +1,428 @@
+/*
+ * Enterprise SaaS refinement (client mockup, Oct 2026).
+ * Loaded last so it refines every screen consistently:
+ * deep-navy surfaces, subtle blue/green atmosphere, solid electric-blue actions,
+ * plain strong titles, thin borders, minimal glow. Product imagery supports the UI.
+ */
+:root {
+  --bg-base: #040913;
+  --bg-surface: #0a1322;
+  --bg-surface-2: #0d182b;
+  --bg-elevated: #111d33;
+  --glass: linear-gradient(180deg, rgba(36, 58, 102, 0.18) 0%, rgba(10, 19, 34, 0) 100%);
+
+  --line: rgba(130, 160, 220, 0.14);
+  --line-strong: rgba(150, 180, 235, 0.24);
+
+  --primary: #2f6bff;
+  --primary-hover: #4a7fff;
+  --primary-pressed: #2357e0;
+  --grad-primary: linear-gradient(180deg, #3a78ff 0%, #2a5ff0 100%);
+
+  --r-lg: 16px;
+  --r-xl: 20px;
+}
+
+body {
+  background: var(--bg-base);
+}
+
+/* ---------- App shell: navy with soft atmospheric light (no neon streaks) ---------- */
+.shell {
+  background:
+    radial-gradient(900px 520px at 22% -10%, rgba(47, 107, 255, 0.16), transparent 70%),
+    radial-gradient(700px 600px at 100% 75%, rgba(50, 204, 188, 0.07), transparent 70%),
+    var(--bg-base);
+  background-attachment: fixed;
+}
+
+.shell::before {
+  display: none;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  background: #060d1a;
+}
+
+.sidebar__group-label {
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.sidebar__group-label::after {
+  display: none;
+}
+
+.nav-item {
+  color: var(--text-secondary);
+}
+
+.nav-item.is-active {
+  background: rgba(47, 107, 255, 0.16);
+  box-shadow: inset 2px 0 0 var(--primary);
+  color: #fff;
+}
+
+.nav-item.is-active .nav-item__icon,
+.nav-item:hover .nav-item__icon {
+  color: #7fa6ff;
+}
+
+.sidebar__plan {
+  border-radius: var(--r-sm);
+  background: rgba(47, 107, 255, 0.06);
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  background: rgba(6, 13, 26, 0.86);
+}
+
+/* ---------- Typography ---------- */
+.page-header__eyebrow,
+.eyebrow {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #6fa0ff;
+}
+
+.page-header__title {
+  font-size: 32px;
+  line-height: 40px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #fff;
+  padding-right: 0;
+}
+
+.page-header__desc {
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.headline {
+  font-style: normal;
+  letter-spacing: -0.01em;
+}
+
+.card__title {
+  font-size: 17px;
+  line-height: 24px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #fff;
+}
+
+/* Section/detail titles that used the website's italic gradient treatment */
+.brand-card__name,
+.inv-head__title,
+.onb-title,
+.auth-title,
+.lang-detail__name,
+.brand-preview__name,
+.section-title {
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  padding-right: 0;
+}
+
+.brand-card__name,
+.inv-head__title,
+.onb-title,
+.section-title {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #fff;
+}
+
+.brand-card__name {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 800;
+}
+
+/* ---------- Cards ---------- */
+.card,
+.panel {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(22, 36, 64, 0.55) 0%, rgba(9, 17, 31, 0.92) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+.card:hover,
+.panel:hover {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  height: 42px;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+}
+
+.btn--primary {
+  background: var(--grad-primary);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(47, 107, 255, 0.28);
+}
+
+.btn--primary:hover {
+  background: linear-gradient(180deg, #4a84ff 0%, #3168f5 100%);
+  box-shadow: 0 8px 20px rgba(47, 107, 255, 0.36);
+  transform: none;
+}
+
+.btn--secondary {
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.btn--secondary:hover {
+  border-color: #6f97ff;
+  color: #fff;
+  background: rgba(47, 107, 255, 0.08);
+}
+
+.btn--hud {
+  height: 38px;
+  border-color: rgba(96, 140, 255, 0.5);
+  color: #9cbcff;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+.btn--hud:hover {
+  background: rgba(47, 107, 255, 0.12);
+  box-shadow: none;
+  color: #fff;
+}
+
+.btn--danger {
+  background: rgba(255, 77, 87, 0.14);
+}
+
+.link {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  color: #7fa6ff;
+}
+
+/* ---------- Inputs ---------- */
+.input {
+  background: rgba(8, 15, 28, 0.85);
+  border-color: var(--line-strong);
+}
+
+.input:focus {
+  border-color: #5a8bff;
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.22);
+}
+
+/* ---------- Status pills: flat, no glow ---------- */
+.pill::before {
+  box-shadow: none;
+}
+
+/* ---------- Tabs & segmented ---------- */
+.tab.is-active,
+.segmented__opt.is-active {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: none;
+}
+
+/* ---------- Icon tiles & meters: quieter ---------- */
+.icon-tile {
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.tmeter > span {
+  box-shadow: none;
+}
+
+/* ---------- Modals ---------- */
+.modal {
+  background: #0b1527;
+  border-color: var(--line-strong);
+}
+
+/* ---------- Sample-data tag ---------- */
+.demo-tag {
+  border-style: solid;
+  border-color: rgba(224, 181, 26, 0.4);
+  background: rgba(224, 181, 26, 0.06);
+}
+
+/* Stacked panels inside a tab */
+.tabpanel > .panel + .panel,
+.tabpanel > .panel + section {
+  margin-top: var(--s-4);
+}
+
+/* ---------- Dashboard: content status rows ---------- */
+.stackbar {
+  display: flex;
+  height: 10px;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: var(--s-5);
+}
+
+.stackbar > span {
+  display: block;
+  height: 100%;
+}
+
+.stages {
+  display: grid;
+  gap: 4px;
+}
+
+.stages__row {
+  display: grid;
+  grid-template-columns: 10px minmax(110px, 1fr) minmax(80px, 1.4fr) 40px 44px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.stages__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--c);
+}
+
+.stages__label {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.stages__bar {
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.stages__bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--c);
+}
+
+.stages__value {
+  color: #fff;
+  font-size: 16px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.stages__pct {
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Sidebar: keep long labels + SOON badge on one line ---------- */
+:root {
+  --sidebar-w: 276px;
+}
+
+.nav-item {
+  gap: 9px;
+}
+
+.nav-item__soon {
+  padding: 1px 6px;
+  font-size: 9px;
+}
+
+.bars__flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+/* ---------- Auth: software-first visual (product imagery stays subtle) ---------- */
+.auth-visual {
+  background:
+    radial-gradient(70% 55% at 18% 30%, rgba(47, 107, 255, 0.32), transparent 70%),
+    radial-gradient(60% 50% at 88% 28%, rgba(50, 204, 188, 0.16), transparent 70%),
+    url('/products/Group-42-1.png') center 14% / auto 54% no-repeat,
+    #060d1a;
+  background-blend-mode: screen, screen, normal, normal;
+  box-shadow: none;
+  border-color: var(--line);
+}
+
+.auth-visual__title {
+  font-size: clamp(30px, 2.8vw, 40px);
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #fff;
+}
+
+.auth-visual__icon {
+  box-shadow: none;
+  border-radius: 12px;
+}
+
+.auth-title {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #fff;
+}
+
+.soon-hero__title,
+.moon__title,
+.restricted__title,
+.sub-status__title {
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+/* Enterprise type: no italic display headings (brand logo and quoted campaign messages keep theirs) */
+.modal__title, .card__title, .eyebrow, .page-header__eyebrow, .page-header__title, .section-title,
+.sidebar__group-label, .brand-lang__tag, .brand-card__name, .brand-preview__name, .brand-summary__stats dd,
+.brand-summary__markets-label, .inv-head__title, .inv-figure__num, .out-doc__title, .ptile__brand,
+.auth-title, .onb-title, .choice__big-title, .onb-summary__name, .activated__title, .pv__title, .auth-visual__title {
+  font-style: normal;
+}
+
+/* Plan box: keep the status label and its value on separate lines when space is tight */
+.sidebar__plan-head { flex-wrap: wrap; gap: 4px 8px; }
+.sidebar__plan-days { white-space: nowrap; }

@@ -1,0 +1,953 @@
+@import '../../components/documents/documents.css';
+
+/* Market compliance — overview, Manage Market (Overview / Regulatory Information / Documents / History) and popups */
+
+/* ---------- Overview ---------- */
+.cmp-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.cmp-summary__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: rgba(13, 24, 43, 0.7);
+}
+
+.cmp-summary__item strong {
+  color: #fff;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cmp-table td {
+  vertical-align: middle;
+}
+
+.cmp-table__actions {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cmp-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  background: rgba(47, 107, 255, 0.2);
+  color: #fff;
+  font-size: 11px;
+}
+
+.cmp-note {
+  margin-top: var(--s-4);
+}
+
+.cmp-disclaimer {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  color: var(--c-text-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.cmp-disclaimer svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+  color: var(--c-link);
+}
+
+/* ---------- Manage Market header + tabs ---------- */
+.cmp-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cmp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  color: var(--c-primary);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.cmp-back svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cmp-head__row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cmp-head__flag,
+.cmp-details__flag {
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--c-line-field);
+  background: #061c3e;
+}
+
+.cmp-head__flag {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.cmp-head__flag .flag,
+.cmp-details__flag .flag {
+  width: 100%;
+  height: 100%;
+}
+
+.cmp-head__flag .flag img,
+.cmp-details__flag .flag img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cmp-head__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cmp-head__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.cmp-head__title .page-title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 38px;
+  font-weight: 600;
+}
+
+.cmp-head__sub {
+  margin: 0;
+  color: var(--c-text-2);
+  font-size: 14px;
+}
+
+.cmp-tabs {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  height: 48px;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cmp-tabs .tab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 38px;
+  padding: 0 18px;
+  text-decoration: none;
+}
+
+/* ---------- Overview tab ---------- */
+.cmp-details {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.cmp-details__flag {
+  width: 72px;
+  height: 52px;
+  border-radius: 6px;
+}
+
+.cmp-kv {
+  display: grid;
+  flex: 1;
+  gap: 14px;
+  margin: 0;
+}
+
+.cmp-kv > div {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.cmp-kv dt {
+  color: var(--c-text-3);
+  font-size: 14px;
+}
+
+.cmp-kv dd {
+  margin: 0;
+  color: #fff;
+  font-size: 14px;
+}
+
+.cmp-langlist {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.cmp-langlist > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cmp-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cmp-status-current {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 260px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--c-line-field);
+  border-radius: var(--radius-ctl);
+  background: var(--c-field);
+  color: var(--c-text-2);
+  font-size: 13px;
+}
+
+/* Edit Market Details: language chips */
+.cmp-lang-pick > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cmp-lang-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--c-line-field);
+  border-radius: 999px;
+  background: var(--c-field);
+  color: var(--c-text-2);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cmp-lang-chip input {
+  margin: 0;
+}
+
+.cmp-lang-chip.is-checked {
+  border-color: var(--c-primary);
+  background: rgba(47, 107, 255, 0.12);
+  color: #fff;
+}
+
+/* Update Status popup: five described cards */
+.cmp-status-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cmp-status-card {
+  --c: var(--c-neutral);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-tile);
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, box-shadow 120ms ease;
+}
+
+.cmp-status-card--success { --c: var(--c-success); }
+.cmp-status-card--warning { --c: var(--c-warning); }
+.cmp-status-card--progress { --c: var(--c-progress); }
+.cmp-status-card--info { --c: var(--c-info); }
+
+.cmp-status-card:hover {
+  border-color: var(--c-line-field);
+}
+
+.cmp-status-card.is-checked {
+  border-color: var(--c-primary);
+  background: rgba(47, 107, 255, 0.1);
+  box-shadow: 0 0 0 1px var(--c-primary), 0 0 20px rgba(37, 99, 255, 0.2);
+}
+
+.cmp-status-card:has(input:focus-visible) {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 2px;
+}
+
+.cmp-status-card__dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  color: #fff;
+}
+
+.cmp-status-card__dot i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.cmp-status-card.is-checked .cmp-status-card__dot {
+  background: var(--c-primary);
+}
+
+.cmp-status-card__dot svg {
+  width: 14px;
+  height: 14px;
+}
+
+.cmp-status-card__title {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cmp-status-card__hint {
+  color: var(--c-text-3);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+/* ---------- Regulatory Information tab ---------- */
+.cmp-reg {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.cmp-reg__nav {
+  display: grid;
+  gap: 8px;
+}
+
+.cmp-reg__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-ctl);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--c-text-2);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+}
+
+.cmp-reg__item:hover {
+  border-color: var(--c-line-field);
+  color: #fff;
+}
+
+.cmp-reg__item.is-active {
+  border-color: var(--c-primary);
+  background: rgba(47, 107, 255, 0.14);
+  color: #fff;
+}
+
+.cmp-reg__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--c-line-field);
+  border-radius: 6px;
+  color: var(--c-link);
+}
+
+.cmp-reg__icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cmp-reg__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 300px;
+  padding: 4px 4px 4px 20px;
+  border-left: 1px solid var(--c-line);
+}
+
+.cmp-reg__title {
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.cmp-reg__text {
+  margin: 0;
+  color: var(--c-text-2);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.cmp-reg__sub {
+  margin: 4px 0 0;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cmp-reg__points {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+  color: var(--c-text-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.cmp-reg__points li::marker {
+  color: var(--c-link);
+}
+
+.cmp-reg__form {
+  display: grid;
+  gap: 16px;
+}
+
+.cmp-reg__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.cmp-info__empty {
+  margin: 0;
+  color: var(--c-text-3);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.cmp-authority {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding: 12px 14px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-ctl);
+  background: rgba(47, 107, 255, 0.06);
+  color: #fff;
+  text-decoration: none;
+  transition: border-color 120ms ease;
+}
+
+.cmp-authority:hover {
+  border-color: var(--c-line-field);
+}
+
+.cmp-authority__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(47, 107, 255, 0.16);
+  color: var(--c-link);
+}
+
+.cmp-authority__icon svg,
+.cmp-authority > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cmp-authority > span:nth-child(2) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cmp-authority b {
+  color: var(--c-link);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cmp-authority small {
+  color: var(--c-text-3);
+  font-size: 11px;
+}
+
+.cmp-authority > svg {
+  color: var(--c-text-2);
+}
+
+/* ---------- Documents tab ---------- */
+.cmp-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.cmp-sort svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 120ms ease;
+}
+
+.cmp-sort svg.is-desc {
+  transform: rotate(180deg);
+}
+
+.cmp-docs .docs-table__name {
+  min-width: 200px;
+  white-space: normal;
+  line-height: 18px;
+}
+
+.cmp-uploaded {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--c-text-2);
+}
+
+.cmp-uploaded small {
+  color: var(--c-text-3);
+  font-size: 12px;
+}
+
+/* Preview popup: Download sits beside Close on the right */
+.modal__foot > .cmp-foot-right:first-child {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* ---------- History tab ---------- */
+.cmp-history {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cmp-history li {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 0 0 18px;
+}
+
+.cmp-history li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 0;
+  left: 5px;
+  width: 1px;
+  background: var(--c-line-field);
+}
+
+.cmp-history__dot {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin-top: 5px;
+  border: 2px solid var(--c-primary);
+  border-radius: 50%;
+  background: var(--c-canvas);
+}
+
+.cmp-history__text {
+  margin: 0;
+  color: #fff;
+  font-size: 14px;
+}
+
+.cmp-history__meta {
+  margin: 2px 0 0;
+  color: var(--c-text-3);
+  font-size: 12px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .cmp-status-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .cmp-reg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cmp-reg__nav {
+    display: flex;
+    overflow-x: auto;
+  }
+  .cmp-reg__item {
+    flex: none;
+  }
+  .cmp-reg__body {
+    padding: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .cmp-details {
+    flex-direction: column;
+  }
+  .cmp-kv > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .cmp-status-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cmp-status-row .btn {
+    width: 100%;
+  }
+}
+
+.cmp-files {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--c-line-field, #04396f);
+  border-radius: 8px;
+  background: rgba(0, 40, 88, 0.5);
+  color: var(--c-text-2, #c6d3f2);
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cmp-files svg {
+  width: 14px;
+  height: 14px;
+}
+.cmp-files:hover {
+  color: #fff;
+  border-color: var(--c-primary, #2f6bff);
+}
+
+/* Manage Market overview — Figma: title + subtitle with Update Status at the right, large flag beside ruled detail rows */
+.cmp-head__row {
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.cmp-details {
+  gap: 16px;
+}
+.cmp-details__flag {
+  width: 106px;
+  height: 56px;
+  border-radius: 8px;
+}
+.cmp-kv {
+  gap: 0;
+}
+.cmp-kv > div {
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(47, 107, 255, 0.28);
+}
+.cmp-kv > div:last-child {
+  border-bottom: 0;
+}
+.cmp-kv dt {
+  color: var(--c-text-2);
+  font-size: 13px;
+}
+.cmp-kv dd {
+  font-size: 13px;
+  font-weight: 500;
+}
+@media (max-width: 640px) {
+  .cmp-details {
+    flex-direction: column;
+  }
+  .cmp-kv > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
+/* Update Market Status — Figma: one inner box holding the status select and the optional note */
+.cmp-form-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid var(--c-line-soft);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.cmp-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* Regulatory Information — Figma: 172px section list beside the section, pencil button at the section title */
+.cmp-head__text {
+  gap: 6px;
+}
+.cmp-reg {
+  grid-template-columns: 172px minmax(0, 1fr);
+  gap: 16px;
+}
+.cmp-reg__titlerow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cmp-reg__title {
+  font-size: 18px;
+  font-weight: 600;
+}
+.cmp-reg__item {
+  height: 40px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+.cmp-reg__icon {
+  width: 22px;
+  height: 22px;
+}
+.cmp-reg__icon svg {
+  width: 13px;
+  height: 13px;
+}
+@media (max-width: 900px) {
+  .cmp-reg {
+    grid-template-columns: 172px minmax(0, 1fr);
+  }
+  .cmp-reg__nav {
+    display: grid;
+    overflow: visible;
+  }
+  .cmp-reg__item {
+    flex: initial;
+  }
+  .cmp-reg__body {
+    padding: 4px 4px 4px 16px;
+    border-left: 1px solid var(--c-line);
+  }
+}
+@media (max-width: 640px) {
+  .cmp-reg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cmp-reg__nav {
+    display: flex;
+    overflow-x: auto;
+  }
+  .cmp-reg__item {
+    flex: none;
+  }
+  .cmp-reg__body {
+    padding: 0;
+    border-left: 0;
+  }
+}
+
+/* Market tabs and History — Figma type: Inter 18/28 medium panel titles, 14/20 #C6D3F2 subtitles,
+   14/22 regular entries in white with 12/22 #8796BD dates, 14 medium tab labels */
+.cmp-tabs ~ .bm-panel .bm-panel__title {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 28px;
+}
+.cmp-tabs ~ .bm-panel .bm-panel__sub {
+  color: #c6d3f2;
+  font-size: 14px;
+  line-height: 20px;
+}
+.cmp-tabs .tab {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.cmp-history li {
+  padding-bottom: 20px;
+}
+.cmp-history__text {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+}
+.cmp-history__meta {
+  margin: 0;
+  color: #8796bd;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 22px;
+}
+.cmp-history__dot {
+  margin-top: 5px;
+}
+
+/* Central Regulatory Compliance — panel intro, supported-language chips, per-country language cell */
+.cmp-langs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--c-text-3, #8796bd);
+}
+.cmp-langs__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid var(--c-line, #022357);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--c-text-2, #c6d3f2);
+}
+
+/* Country / Market column: perfectly circular flags, identical size on every row */
+.cmp-table .dtable__market .flag--round {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+.cmp-table .dtable__market .flag--round img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+}
+
+/* Compliance Status section and edit dialogs */
+.cmp-kv__inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.cmp-kv__edit {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.cmp-current {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--c-line, #022357);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.cmp-current .field__label {
+  margin: 0;
+}
+
+/* Language(s) column: compact flag + language chips */
+.cmp-col-lang {
+  min-width: 210px;
+}
+.cmp-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+}
+.cmp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px 0 5px;
+  border: 1px solid rgba(74, 118, 230, 0.35);
+  border-radius: 999px;
+  background: rgba(6, 22, 52, 0.85);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.cmp-chip .flag--round {
+  width: 18px;
+  height: 18px;
+  box-shadow: none;
+  vertical-align: middle;
+}
