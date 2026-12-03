@@ -125,7 +125,7 @@ None are required. See [`.env.example`](.env.example). Never commit real keys or
 
 The production site is the Vercel project `supreme-energy-ai-sea`. `vercel.json` sets the Vite framework, `npm run build`, the `dist` output directory and a rewrite so deep links work on refresh.
 
-- If the Vercel project is connected to this repository, pushing to `main` deploys to production.
+- The Vercel project is connected to this repository: pushing to `main` deploys to production.
 - Manual deployment: `npx vercel deploy --prod`
 
 ## Brand assets
