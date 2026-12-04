@@ -92,7 +92,7 @@ export function CanPreview({ can, className }: { can: CanSource | null; classNam
 }
 
 /** Live preview of the template with the campaign's can and text: play / pause and scrub */
-export function VideoPlayer({ params, ratio, autoPlay = true }: { params: VideoParams; ratio: RatioId; autoPlay?: boolean }) {
+export function VideoPlayer({ params, ratio, autoPlay = true, fill = false }: { params: VideoParams; ratio: RatioId; autoPlay?: boolean; /** Size comes from the surrounding preview screen */ fill?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const tRef = useRef(0);
   const [playing, setPlaying] = useState(autoPlay);
@@ -105,7 +105,7 @@ export function VideoPlayer({ params, ratio, autoPlay = true }: { params: VideoP
   useEffect(() => {
     tRef.current = 0;
     setT(0);
-  }, [params.template, params.duration, ratio]);
+  }, [params.template, params.duration]); // a change of shape keeps the playback position
 
   useEffect(() => {
     const cv = ref.current;
@@ -133,10 +133,10 @@ export function VideoPlayer({ params, ratio, autoPlay = true }: { params: VideoP
     return () => cancelAnimationFrame(raf);
   }, [params, cw, ch, playing, total]);
 
-  const width = ratio === '9:16' ? 'min(100%, 280px)' : ratio === '4:5' ? 'min(100%, 380px)' : '100%';
+  const width = fill ? '100%' : ratio === '9:16' ? 'min(100%, 280px)' : ratio === '4:5' ? 'min(100%, 380px)' : '100%';
   return (
     <div className="vp" style={{ width }}>
-      <canvas ref={ref} className="vp__canvas" style={{ aspectRatio: `${w} / ${h}` }} role="img" aria-label="Video preview" />
+      <canvas ref={ref} className="vp__canvas" style={fill ? undefined : { aspectRatio: `${w} / ${h}` }} role="img" aria-label="Video preview" />
       <div className="vp__bar">
         <button type="button" className="vp__btn" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause preview' : 'Play preview'}>
           <svg viewBox="0 0 24 24" aria-hidden="true">

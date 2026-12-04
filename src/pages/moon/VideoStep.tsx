@@ -30,7 +30,9 @@ export function VideoStep({ c, media, update, persist, go, gen, generate }: Wiza
   const [aiNotice, setAiNotice] = useState(false);
   const setVideo = (p: Partial<VideoSettings>) => update((cur) => ({ video: { ...cur.video, ...p } }));
   const prompt = c.video.approach === 'prompt';
-  const previewRatio: RatioId = device === 'tall' ? (c.video.format === '4:5' ? '4:5' : '9:16') : c.video.format === '1:1' ? '1:1' : '16:9';
+  // The preview screen is 16:9 (desktop) or 9:16 (mobile). Square and 4:5 videos keep their own shape inside it.
+  const screenRatio: RatioId = device === 'tall' ? '9:16' : '16:9';
+  const previewRatio: RatioId = c.video.format === '1:1' || c.video.format === '4:5' ? c.video.format : screenRatio;
 
   const onGenerate = () => (prompt ? setAiNotice(true) : generate());
   const [shown, setShown] = useState<'template' | 'mine'>('template');
@@ -110,11 +112,11 @@ export function VideoStep({ c, media, update, persist, go, gen, generate }: Wiza
         <aside className="mm-panel mm-side">
           <div className="mm-side__head">
             <h2 className="mm-panel__title">Video Preview</h2>
-            <div className="mm-devices" role="radiogroup" aria-label="Preview shape">
-              <button type="button" role="radio" aria-checked={device === 'wide'} className={device === 'wide' ? 'is-active' : ''} onClick={() => setDevice('wide')} aria-label="Wide preview">
+            <div className="mm-devices" role="radiogroup" aria-label="Preview device">
+              <button type="button" role="radio" aria-checked={device === 'wide'} className={device === 'wide' ? 'is-active' : ''} onClick={() => setDevice('wide')} aria-label="Desktop preview" title="Desktop preview (16:9)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="3" y="4.5" width="18" height="12" rx="2" /><path d="M9 20h6M12 16.5V20" /></svg>
               </button>
-              <button type="button" role="radio" aria-checked={device === 'tall'} className={device === 'tall' ? 'is-active' : ''} onClick={() => setDevice('tall')} aria-label="Tall preview">
+              <button type="button" role="radio" aria-checked={device === 'tall'} className={device === 'tall' ? 'is-active' : ''} onClick={() => setDevice('tall')} aria-label="Mobile preview" title="Mobile preview (9:16)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="7" y="3" width="10" height="18" rx="2.5" /></svg>
               </button>
             </div>
@@ -128,15 +130,20 @@ export function VideoStep({ c, media, update, persist, go, gen, generate }: Wiza
               { value: 'mine', label: 'Your version' },
             ]}
           />
-          {shown === 'template' ? (
-            <video key={templateVideo.src} className="mm-sample" src={templateVideo.src} poster={templateVideo.poster} controls muted loop playsInline preload="none" />
-          ) : media.params ? (
-            <VideoPlayer params={media.params} ratio={previewRatio} />
-          ) : (
-            <p className="muted">{media.error || 'Preparing your can…'}</p>
-          )}
+          {/* Switching device only restyles this wrapper, so the video keeps playing from where it was */}
+          <div className={`mm-screen is-${device}`}>
+            <div className="mm-screen__device">
+              {shown === 'template' ? (
+                <video key={templateVideo.src} className="mm-sample" src={templateVideo.src} poster={templateVideo.poster} controls muted loop playsInline preload="none" />
+              ) : media.params ? (
+                <VideoPlayer params={media.params} ratio={previewRatio} fill />
+              ) : (
+                <p className="muted">{media.error || 'Preparing your can…'}</p>
+              )}
+            </div>
+          </div>
           <p className="small muted">Selected: {templateById(c.video.template).name}</p>
-          <p className="small muted">{shown === 'template' ? 'The original template video. Generate Video draws your version with your own can and headline.' : 'A live preview of what Generate Video will create.'}</p>
+          <p className="small muted">{shown === 'template' ? 'The original template video. Generate Video draws your version with your own can and headline.' : previewRatio === c.video.format ? 'A live preview of what Generate Video will create.' : `Previewed in ${previewRatio}. Generate Video creates the file in your selected Video Format (${c.video.format}).`}</p>
         </aside>
       </div>
 

@@ -1500,3 +1500,54 @@
 .mm-tpl__name {
   overflow-wrap: anywhere;
 }
+
+/* Video Preview screen: desktop (16:9) or phone (9:16). Footage is fitted inside, never stretched or cropped. */
+.mm-screen {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+.mm-screen__device {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.mm-screen .mm-sample,
+.mm-screen .vp__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+}
+.mm-screen.is-tall .mm-screen__device {
+  /* also limited by window height, so the sticky preview panel stays fully visible */
+  width: min(100%, 290px, max(210px, calc((100vh - 340px) * 0.5625)));
+  padding: 24px 8px 10px;
+  border: 1px solid var(--mm-field);
+  border-radius: 32px;
+  background: #01061a;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+.mm-screen.is-tall .mm-screen__device::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 56px;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--mm-field);
+  transform: translateX(-50%);
+}
+.mm-screen.is-tall .mm-sample,
+.mm-screen.is-tall .vp__canvas {
+  aspect-ratio: 9 / 16;
+  border-radius: 20px;
+}
+@media (max-width: 1180px) {
+  .mm-screen.is-tall .mm-screen__device {
+    width: min(100%, 290px);
+  }
+}
