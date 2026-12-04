@@ -63,7 +63,8 @@ None are required. See [`.env.example`](.env.example). Never commit real keys or
 │   ├── brand/               Application logo and browser icon
 │   ├── brands/              Brand logos, banners and brand assets
 │   ├── moon/                Send Me to the Moon artwork
-│   │   ├── figma/           Can shapes, template thumbnails, empty-state art
+│   │   ├── figma/           Can shapes, artwork, empty-state art
+│   │   ├── templates/       The four template videos (original filenames) and a poster frame from each
 │   │   └── vcola/           Campaign logo, can image and sample video (see "Brand assets")
 │   ├── packaging/           Packaging & Labels artwork
 │   └── products/            Product cans, packs and label thumbnails
@@ -130,6 +131,6 @@ The production site is the Vercel project `supreme-energy-ai-sea`. `vercel.json`
 
 ## Brand assets
 
-The files in `public/moon/vcola/` (logo, can image and sample video) show the "Vcola Energy" brand. They are published on the project owner's confirmation that this use is approved. Keep a record of that approval. To use a different brand, replace the three files (or change the paths in `src/pages/moon/shared.tsx`).
+The files in `public/moon/vcola/` (logo, can image and sample video) and the template videos in `public/moon/templates/` show the "Vcola Energy" brand. They are published on the project owner's confirmation that this use is approved. Keep a record of that approval. To use a different brand, replace those files (paths are set in `src/pages/moon/shared.tsx` and `src/lib/moon.ts`). A template's name in the app comes from its video filename.
 
 Product facts such as calories and caffeine come from the client's can artwork; ingredients, warnings and translations are sample text and must be approved before real use.

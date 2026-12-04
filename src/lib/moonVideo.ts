@@ -56,10 +56,10 @@ export const SCENES: Record<SceneId, { label: string; dur: number }> = {
 
 export type VideoTemplate = { id: VideoTemplateId; name: string; description: string; scenes: SceneId[] };
 export const VIDEO_TEMPLATES: VideoTemplate[] = [
-  { id: 'moon', name: 'Send Me to the Moon', description: 'Moonrise, can reveal, rocket launch, landing and a branded title card.', scenes: ['intro', 'reveal', 'launch', 'landing', 'title'] },
-  { id: 'cinematic', name: 'Cinematic Launch', description: 'A dramatic lift-off, a warp flight and your title.', scenes: ['launch', 'flight', 'title'] },
-  { id: 'reveal', name: 'Product Reveal', description: 'Your can appears inside a glowing ring, then the title.', scenes: ['reveal', 'title'] },
-  { id: 'journey', name: 'Moon Journey', description: 'Warp flight to the Moon and a soft landing.', scenes: ['flight', 'landing', 'title'] },
+  { id: 'moon', name: '1 Send me to the moon', description: 'Moonrise, can reveal, rocket launch, moon landing and the title card.', scenes: ['intro', 'reveal', 'launch', 'landing', 'title'] },
+  { id: 'cinematic', name: '2. Cinematic Launch', description: 'Ice close-up, launch platform, a flight over the city and Earth, then the closing logo.', scenes: ['launch', 'flight', 'title'] },
+  { id: 'reveal', name: '3. Around the World.', description: 'The can travels from orbit to city skylines: one brand, every market.', scenes: ['reveal', 'title'] },
+  { id: 'journey', name: '4 Global Distribution', description: 'Splash reveal, production line, shipping by road, sea and air, and shelves worldwide.', scenes: ['flight', 'landing', 'title'] },
 ];
 export const templateById = (id: VideoTemplateId) => VIDEO_TEMPLATES.find((t) => t.id === id) ?? VIDEO_TEMPLATES[0];
 

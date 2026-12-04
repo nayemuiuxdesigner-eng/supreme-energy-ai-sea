@@ -1488,3 +1488,15 @@
   border-radius: 10px;
   background: #000;
 }
+
+/* Template cards show the full 16:9 video frame, and the filename in full */
+.mm-tpl video {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+.mm-tpl__foot > div {
+  min-width: 0;
+}
+.mm-tpl__name {
+  overflow-wrap: anywhere;
+}

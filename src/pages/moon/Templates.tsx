@@ -1,10 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Modal } from '../../components/ui/Modal';
 import type { VideoTemplateId } from '../../app/store';
-import { DEFAULT_LOGO } from '../../lib/brands';
-import { TEMPLATE_ART } from '../../lib/moon';
-import { buildCan, buildLogo, timeline, VIDEO_TEMPLATES, type VideoParams } from '../../lib/moonVideo';
-import { ACCENT, FIGMA_ART, formatTime, VideoPlayer } from './shared';
+import { TEMPLATE_VIDEOS } from '../../lib/moon';
+import { VIDEO_TEMPLATES } from '../../lib/moonVideo';
 
 const PlayIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
@@ -12,75 +10,52 @@ const PlayIcon = () => (
   </svg>
 );
 
-/** A Supreme-branded sample so templates can be previewed before a campaign exists */
-function useSample(): VideoParams | null {
-  const [p, setP] = useState<VideoParams | null>(null);
-  useEffect(() => {
-    let alive = true;
-    Promise.all([
-      buildCan({ template: 'classic', color: '#2f6bff', finish: 'gloss', usePhoto: false, showLogo: true, showName: true, brandName: 'Supreme', tagline: 'Fuel Your Next Move', namePlacement: 'center' }, DEFAULT_LOGO, null),
-      buildLogo(DEFAULT_LOGO),
-    ]).then(([can, logo]) => alive && setP({ template: 'moon', hidden: [], headline: 'Send Me to the Moon', tagline: 'Fuel Your Next Move', primary: '#2f6bff', accent: ACCENT, logoPosition: 'top', brandName: 'Supreme', can: can.image, canAspect: can.aspect, logo }));
-    return () => {
-      alive = false;
-    };
-  }, []);
-  return p;
+/** Plays the card's video silently while it is hovered or focused; nothing is downloaded until then */
+const hoverPlay = {
+  onMouseEnter: (e: React.SyntheticEvent<HTMLElement>) => void e.currentTarget.querySelector('video')?.play().catch(() => undefined),
+  onFocus: (e: React.SyntheticEvent<HTMLElement>) => void e.currentTarget.querySelector('video')?.play().catch(() => undefined),
+  onMouseLeave: (e: React.SyntheticEvent<HTMLElement>) => stop(e.currentTarget.querySelector('video')),
+  onBlur: (e: React.SyntheticEvent<HTMLElement>) => stop(e.currentTarget.querySelector('video')),
+};
+function stop(v: HTMLVideoElement | null) {
+  if (!v) return;
+  v.pause();
+  v.load(); // back to the poster frame
 }
 
-/** Template cards as designed: artwork, name, length and a Preview button */
-/** The client's uploaded sample video, shown on the Moon Journey card */
-const sampleVideo = (id: VideoTemplateId) => (id === 'journey' ? FIGMA_ART.video : undefined);
-const autoPlays = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-export function TemplateGrid({
-  selected,
-  onSelect,
-  params,
-  duration,
-}: {
-  selected?: VideoTemplateId;
-  onSelect: (id: VideoTemplateId) => void;
-  /** The campaign's own can and text; a Supreme sample is used when absent */
-  params?: VideoParams | null;
-  duration?: number;
-}) {
-  const sample = useSample();
-  const base = params ?? sample;
+/** Template cards: video thumbnail, the video's filename as its name, and a Preview button */
+export function TemplateGrid({ selected, onSelect }: { selected?: VideoTemplateId; onSelect: (id: VideoTemplateId) => void }) {
   const [preview, setPreview] = useState<VideoTemplateId | null>(null);
   const pv = preview ? VIDEO_TEMPLATES.find((t) => t.id === preview)! : null;
   return (
     <>
       <div className="mm-tpls" role="radiogroup" aria-label="Video template">
-        {VIDEO_TEMPLATES.map((t) => (
-          <div key={t.id} className={`mm-tpl${selected === t.id ? ' is-active' : ''}`}>
-            <button type="button" role="radio" aria-checked={selected === t.id} className="mm-tpl__pick" onClick={() => onSelect(t.id)} aria-label={`Use the ${t.name} template`}>
-              {sampleVideo(t.id) ? (
-                <video src={sampleVideo(t.id)} poster={TEMPLATE_ART[t.id]} autoPlay={autoPlays()} muted loop playsInline preload="metadata" aria-hidden="true" />
-              ) : (
-                <img src={TEMPLATE_ART[t.id]} alt="" className={t.id === 'journey' ? 'is-contain' : undefined} />
-              )}
-            </button>
-            <div className="mm-tpl__foot">
-              <div>
-                <p className="mm-tpl__name">{t.name}</p>
-                <p className="mm-tpl__meta">
-                  {t.scenes.length} scenes · {duration ?? Math.round(timeline(t.id, []).total)} sec
-                </p>
-              </div>
-              <button type="button" className="mm-btn mm-btn--sm" onClick={() => setPreview(t.id)}>
-                <PlayIcon /> Preview
+        {VIDEO_TEMPLATES.map((t) => {
+          const video = TEMPLATE_VIDEOS[t.id];
+          return (
+            <div key={t.id} className={`mm-tpl${selected === t.id ? ' is-active' : ''}`}>
+              <button type="button" role="radio" aria-checked={selected === t.id} className="mm-tpl__pick" onClick={() => onSelect(t.id)} aria-label={`Use the ${video.name} template`} {...hoverPlay}>
+                <video src={video.src} poster={video.poster} muted loop playsInline preload="none" aria-hidden="true" />
               </button>
+              <div className="mm-tpl__foot">
+                <div>
+                  <p className="mm-tpl__name">{video.name}</p>
+                  <p className="mm-tpl__meta">{selected === t.id ? 'Selected · ' : ''}0:10 video</p>
+                </div>
+                <button type="button" className="mm-btn mm-btn--sm" onClick={() => setPreview(t.id)} aria-label={`Preview ${video.name}`}>
+                  <PlayIcon /> Preview
+                </button>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
       {pv && (
         <Modal
           open
           onClose={() => setPreview(null)}
           size="xl"
-          title={pv.name}
+          title={TEMPLATE_VIDEOS[pv.id].name}
           subtitle={pv.description}
           footer={
             <>
@@ -100,21 +75,10 @@ export function TemplateGrid({
             </>
           }
         >
-          {sampleVideo(pv.id) ? (
-            <>
-              <video className="mm-sample" src={sampleVideo(pv.id)} controls autoPlay playsInline />
-              <p className="small muted" style={{ marginTop: 10 }}>
-                Sample video. A video you generate with this template is drawn with your own can, colours and headline.
-              </p>
-            </>
-          ) : (
-            <>
-              {base ? <VideoPlayer params={{ ...base, template: pv.id, duration }} ratio="16:9" /> : <p className="muted">Loading preview…</p>}
-              <p className="small muted" style={{ marginTop: 10 }}>
-                {params ? 'Preview with your can, colours and headline.' : 'Preview with a Supreme sample can.'} Length {formatTime(duration ?? timeline(pv.id, []).total)}.
-              </p>
-            </>
-          )}
+          <video className="mm-sample" src={TEMPLATE_VIDEOS[pv.id].src} poster={TEMPLATE_VIDEOS[pv.id].poster} controls autoPlay playsInline />
+          <p className="small muted" style={{ marginTop: 10 }}>
+            Template video. Generate Video draws an animated version in this style with your own can, colours and headline; it does not edit this footage.
+          </p>
         </Modal>
       )}
     </>

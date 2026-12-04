@@ -8,7 +8,7 @@ import { SelectField } from '../../components/ui/Field';
 import { StatusPill } from '../../components/ui/StatusPill';
 import { useToast } from '../../components/ui/toastContext';
 import { useStore, type Campaign, type CampaignStatus } from '../../app/store';
-import { latestVersion, progressPct, STATUS_TONE, TEMPLATE_ART } from '../../lib/moon';
+import { latestVersion, progressPct, STATUS_TONE, TEMPLATE_VIDEOS } from '../../lib/moon';
 import { deleteVideo, getVideo, videoKey } from '../../lib/videoStore';
 import { campaignLink, FIGMA_ART, saveBlob, slug } from './shared';
 import { TemplateGrid } from './Templates';
@@ -155,7 +155,7 @@ export function Moon() {
               const ready = c.status === 'Ready to Share' || c.status === 'Active';
               return (
                 <li key={c.id} className="mm-card">
-                  <img className={`mm-card__img${c.video.template === 'journey' ? ' is-contain' : ''}`} src={TEMPLATE_ART[c.video.template]} alt="" />
+                  <img className="mm-card__img" src={TEMPLATE_VIDEOS[c.video.template].poster} alt="" />
                   <div className="mm-card__row">
                     <p className="mm-card__name">{c.name || 'Untitled campaign'}</p>
                     <StatusPill tone={STATUS_TONE[c.status]}>{c.status}</StatusPill>

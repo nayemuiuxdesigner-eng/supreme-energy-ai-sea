@@ -14,12 +14,20 @@ export const STATUS_TONE: Record<CampaignStatus, Tone> = {
   Active: 'success',
 };
 
-/** Artwork shown for each video template (existing project / Figma assets, Supreme branding only) */
-export const TEMPLATE_ART = {
-  moon: '/moon/campaign-hero.webp',
-  cinematic: '/moon/figma/thumb-blue.webp',
-  reveal: '/moon/figma/thumb-purple.webp',
-  journey: '/products/space-sea001-can.png',
+/**
+ * The client's four template videos, kept under their original filenames in public/moon/templates.
+ * The template name is the filename (without .mp4); each poster is a frame taken from that video.
+ */
+const templateVideo = (name: string, poster: string) => ({
+  name,
+  src: `/moon/templates/${encodeURIComponent(`${name}.mp4`)}`,
+  poster: `/moon/templates/posters/${poster}.webp`,
+});
+export const TEMPLATE_VIDEOS = {
+  moon: templateVideo('1 Send me to the moon', 'send-me-to-the-moon'),
+  cinematic: templateVideo('2. Cinematic Launch', 'cinematic-launch'),
+  reveal: templateVideo('3. Around the World.', 'around-the-world'),
+  journey: templateVideo('4 Global Distribution', 'global-distribution'),
 } as const;
 
 export function newCampaign(id: string): Campaign {

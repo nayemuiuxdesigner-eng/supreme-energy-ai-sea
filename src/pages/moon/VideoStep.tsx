@@ -6,9 +6,9 @@ import { SelectField, TextArea, TextField } from '../../components/ui/Field';
 import { StatusPill } from '../../components/ui/StatusPill';
 import { useToast } from '../../components/ui/toastContext';
 import type { Campaign, VideoSettings, VideoTemplateId } from '../../app/store';
-import { DURATIONS, STATUS_TONE, TEMPLATE_ART } from '../../lib/moon';
+import { DURATIONS, STATUS_TONE, TEMPLATE_VIDEOS } from '../../lib/moon';
 import { pickMime, RATIO_IDS, RATIOS, templateById, VIDEO_TEMPLATES, type RatioId } from '../../lib/moonVideo';
-import { CanPreview, FIGMA_ART, formatTime, saveBlob, slug, usePoster, useVideoUrl, VideoPlayer } from './shared';
+import { CanPreview, formatTime, saveBlob, slug, usePoster, useVideoUrl, VideoPlayer } from './shared';
 import { Swatches } from './SetupSteps';
 import { TemplateGrid } from './Templates';
 import { BackButton, NextButton, PanelHead, StepFooter, type WizardProps } from './Wizard';
@@ -33,8 +33,8 @@ export function VideoStep({ c, media, update, persist, go, gen, generate }: Wiza
   const previewRatio: RatioId = device === 'tall' ? (c.video.format === '4:5' ? '4:5' : '9:16') : c.video.format === '1:1' ? '1:1' : '16:9';
 
   const onGenerate = () => (prompt ? setAiNotice(true) : generate());
-  // The client's uploaded sample video is the Moon Journey preview
-  const sample = c.video.template === 'journey' ? FIGMA_ART.video : undefined;
+  const [shown, setShown] = useState<'template' | 'mine'>('template');
+  const templateVideo = TEMPLATE_VIDEOS[c.video.template];
 
   return (
     <>
@@ -52,7 +52,13 @@ export function VideoStep({ c, media, update, persist, go, gen, generate }: Wiza
             ]}
           />
 
-          <TemplateGrid params={media.params} duration={c.video.duration} selected={c.video.template} onSelect={(template) => setVideo({ template })} />
+          <TemplateGrid
+            selected={c.video.template}
+            onSelect={(template) => {
+              setVideo({ template });
+              setShown('template');
+            }}
+          />
 
           <div className="mm-box">
             <h3 className="mm-dot">Template Customization</h3>
@@ -113,15 +119,24 @@ export function VideoStep({ c, media, update, persist, go, gen, generate }: Wiza
               </button>
             </div>
           </div>
-          {sample ? (
-            <video className="mm-sample" src={sample} controls autoPlay muted loop playsInline />
+          <Segmented<'template' | 'mine'>
+            label="Preview source"
+            value={shown}
+            onChange={setShown}
+            options={[
+              { value: 'template', label: 'Template video' },
+              { value: 'mine', label: 'Your version' },
+            ]}
+          />
+          {shown === 'template' ? (
+            <video key={templateVideo.src} className="mm-sample" src={templateVideo.src} poster={templateVideo.poster} controls muted loop playsInline preload="none" />
           ) : media.params ? (
             <VideoPlayer params={media.params} ratio={previewRatio} />
           ) : (
             <p className="muted">{media.error || 'Preparing your can…'}</p>
           )}
           <p className="small muted">Selected: {templateById(c.video.template).name}</p>
-          {sample && <p className="small muted">Sample video. Generate Video draws this template with your own can and headline.</p>}
+          <p className="small muted">{shown === 'template' ? 'The original template video. Generate Video draws your version with your own can and headline.' : 'A live preview of what Generate Video will create.'}</p>
         </aside>
       </div>
 
@@ -356,7 +371,7 @@ export function EditorView({ c, media, update, persist, go, generate }: WizardPr
             </div>
             <TextArea className="span-2" label="Video prompt" optional rows={3} maxLength={1000} value={c.video.prompt} onChange={(e) => setVideo({ prompt: e.target.value })} hint="Saved with the campaign for an AI video service — it does not change the template video." />
           </div>
-          <img className="mm-side__art" src={TEMPLATE_ART[c.video.template]} alt="" />
+          <img className="mm-side__art" src={TEMPLATE_VIDEOS[c.video.template].poster} alt="" />
         </aside>
       </div>
 
