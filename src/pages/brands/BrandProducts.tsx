@@ -46,7 +46,7 @@ export function BrandProducts({ brand, items }: { brand: Brand; items: Product[]
 
       {items.length ? (
         <div className="bm-table-wrap">
-          <table className="bm-table products-table">
+          <table className="bm-table products-table m-cards">
             <thead>
               <tr>
                 <th scope="col">Product</th>
@@ -75,15 +75,15 @@ export function BrandProducts({ brand, items }: { brand: Brand; items: Product[]
                         {p.name}
                       </span>
                     </td>
-                    <td>{p.sku}</td>
-                    <td>{p.brand}</td>
-                    <td>
+                    <td data-label="SKU">{p.sku}</td>
+                    <td data-label="Brand">{p.brand}</td>
+                    <td data-label="Status">
                       <span className="bm-status bm-status--plain" style={{ '--c': st.color } as React.CSSProperties}>
                         <i aria-hidden="true" /> {st.label}
                       </span>
                     </td>
-                    <td>{p.edition}</td>
-                    <td>
+                    <td data-label="Type">{p.edition}</td>
+                    <td data-label="Language">
                       <span className="flag-stack" aria-label={langs.map((l) => langInfo(l).name).join(', ')}>
                         {shown.map((l) => (
                           <Flag key={l} code={l} />

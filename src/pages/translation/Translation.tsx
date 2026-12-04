@@ -599,7 +599,7 @@ export function Translation() {
 
       <div className="tr-layout">
         <section className="tr-panel tr-list" aria-label="Products">
-          <table className="bm-table tr-table">
+          <table className="bm-table tr-table m-cards">
             <thead>
               <tr>
                 <th scope="col" className="tr-table__check">

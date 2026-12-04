@@ -1,0 +1,915 @@
+/*
+ * Mobile usability layer. Loaded last.
+ * Drawer rules apply below the desktop sidebar breakpoint (1024px) and phone rules below 768px. The block at the end
+ * repairs two cramped inventory layouts at 1024–1279px. Nothing applies at 1280px and wider.
+ * Colours, type and components are the ones from design-system.css — only sizing and layout change.
+ */
+
+/* ================= Navigation drawer (phones and tablets) ================= */
+@media (max-width: 1023px) {
+  html.nav-locked,
+  html.nav-locked body {
+    overflow: hidden;
+  }
+
+  .sidebar {
+    top: 0;
+    bottom: auto;
+    width: min(300px, 86vw);
+    height: 100vh;
+    height: 100dvh;
+    overscroll-behavior: contain;
+    z-index: 60;
+  }
+
+  .shell__scrim {
+    z-index: 55;
+    touch-action: none;
+  }
+
+  .sidebar__brand {
+    flex: none;
+    gap: 12px;
+    padding: 0 12px 0 20px;
+  }
+
+  .sidebar__close {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid var(--c-line-field);
+    border-radius: var(--radius-ctl);
+    background: var(--c-field);
+    color: #fff;
+  }
+
+  .sidebar__close svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .sidebar__nav {
+    min-height: 0;
+    padding: 16px 12px;
+    overscroll-behavior: contain;
+  }
+
+  .sidebar__group + .sidebar__group {
+    margin-top: 16px;
+  }
+
+  .nav-item {
+    height: auto;
+    min-height: 46px;
+    font-size: 15px;
+  }
+
+  .nav-item__label {
+    white-space: normal;
+    line-height: 20px;
+  }
+
+  .sidebar__plan {
+    flex: none;
+    margin: 0 12px 16px;
+    padding: 12px;
+  }
+
+  .sidebar__plan-link {
+    min-height: 32px;
+  }
+
+  .topbar__menu {
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--c-line-field);
+    border-radius: var(--radius-ctl);
+    background: var(--c-field);
+    color: #fff;
+  }
+
+  .topbar__menu svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Short screens (phone held sideways): the whole drawer scrolls */
+@media (max-width: 1023px) and (max-height: 560px) {
+  .sidebar {
+    overflow-y: auto;
+  }
+  .sidebar__nav {
+    flex: none;
+    overflow: visible;
+  }
+}
+
+/* ================= Phones ================= */
+@media (max-width: 767px) {
+  /* ---------- Shell ---------- */
+  .topbar {
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .topbar__logo {
+    display: none;
+  }
+
+  .gsearch {
+    position: static;
+    flex: 1;
+    min-width: 0;
+    width: auto;
+  }
+
+  .topbar .gsearch {
+    position: relative;
+  }
+
+  .gsearch__list {
+    position: fixed;
+    top: calc(var(--topbar-h) + 4px);
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: none;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+
+  .topbar__right {
+    flex: none;
+    margin-left: 0;
+  }
+
+  .user-chip {
+    padding: 0 4px;
+  }
+
+  .page {
+    padding: 20px 16px 40px;
+  }
+
+  .page-header__title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .page-header__desc {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  /* ---------- Touch targets and inputs ---------- */
+  /* 16px text stops iOS zooming the page when a field is focused */
+  input.input,
+  textarea.input,
+  select.input,
+  .gsearch__input,
+  .rich-select__button {
+    font-size: 16px;
+  }
+
+  .btn,
+  .mm-btn,
+  .btn--sm,
+  .btn--table,
+  .mm-btn--sm {
+    min-height: 44px;
+  }
+
+  .btn,
+  .mm-btn {
+    height: auto;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .bm-icon-btn,
+  .icon-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  a.link.bm-back,
+  a.link.prd-back,
+  a.link.cmp-back,
+  a.link.mm-back,
+  .card__head .link,
+  .cmp-kv__edit,
+  .auth-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+  }
+
+  .cmp-files,
+  .cmp-sort {
+    min-height: 40px;
+  }
+
+  /* ---------- Tabs and segmented controls: wrap so every option stays visible ---------- */
+  .tabs,
+  .segmented,
+  .prd-tabs,
+  .tabs.cmp-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    border-radius: 12px;
+  }
+
+  .tabs .tab,
+  .segmented .segmented__opt,
+  .prd-tabs .tab {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    min-height: 40px;
+    padding: 6px 12px;
+    text-align: center;
+  }
+
+  .cmp-reg__nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .cmp-reg__item {
+    height: auto;
+    min-height: 44px;
+    padding: 8px 10px;
+    text-align: left;
+    white-space: normal;
+  }
+
+  /* ---------- Headline numbers ---------- */
+  .kpi,
+  .stat {
+    gap: 10px;
+    padding: 12px;
+    min-width: 0;
+  }
+
+  .kpi__head,
+  .stat__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .kpi__value,
+  .stat__value {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .stat__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 2px;
+  }
+
+  .kpi__hint,
+  .stat__hint {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  /* ---------- Cards and lists ---------- */
+  .log__title,
+  .log__meta,
+  .bm-card__tagline {
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .log__row {
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: start;
+    row-gap: 4px;
+  }
+
+  .log__title {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .log__icon {
+    grid-row: span 2;
+  }
+
+  .log__time {
+    grid-column: 2;
+  }
+
+  .prd-card__head,
+  .prd-card .bm-panel__head {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .prd-card {
+    padding: 12px 8px;
+  }
+
+  .cmp-head__row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .cmp-head__text {
+    flex-basis: 100%;
+  }
+
+  .cmp-head .page-title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .bl-panel {
+    padding: 8px;
+  }
+
+  .bl-inner {
+    padding: 10px 8px;
+  }
+
+  .bl-inner--form {
+    padding: 0;
+  }
+
+  .bl-lang {
+    gap: 10px;
+    padding: 12px 8px;
+  }
+
+  .bl-lang__main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sub-cells {
+    width: 100%;
+    max-width: 220px;
+  }
+
+  /* ---------- Tables become stacked cards; every column stays, labelled ---------- */
+  .bm-table-wrap:has(.m-cards),
+  .table-scroll:has(.m-cards) {
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+
+  table.m-cards,
+  table.m-cards tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  table.m-cards thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  table.m-cards tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 10px;
+    padding: 12px;
+    border: 1px solid var(--c-line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  table.m-cards tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  table.m-cards tbody tr.is-active {
+    border-color: var(--c-primary);
+  }
+
+  table.m-cards tbody td,
+  .dash table.m-cards tbody td {
+    display: block;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  table.m-cards tbody td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    color: var(--c-text-3);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* First cell is the record itself */
+  table.m-cards tbody td:first-child {
+    grid-column: 1 / -1;
+  }
+
+  table.m-cards .prd-list__name b,
+  table.m-cards .prd-list__name small {
+    white-space: normal;
+  }
+
+  /* Row actions: their own line under the details */
+  table.m-cards tbody td.prd-list__action,
+  table.m-cards tbody td.bm-table__right:last-child,
+  table.m-cards tbody td.tr-table__action {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    padding-top: 10px;
+    border-top: 1px solid var(--c-line);
+    text-align: right;
+  }
+
+  table.m-cards tbody td.docs-table__date {
+    text-align: left !important;
+  }
+
+  table.m-cards .bm-icon-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  table.m-cards .bm-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  table.m-cards .btn--table {
+    justify-content: center;
+  }
+
+  table.m-cards .prd-list__action > .btn--table {
+    width: 100%;
+  }
+
+  table.m-cards .cmp-col-lang {
+    display: block;
+    grid-column: 1 / -1;
+  }
+
+  /* Documents list: keep the sort button that lives in the table header */
+  table.cmp-docs.m-cards thead {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+
+  table.cmp-docs.m-cards thead tr {
+    display: flex;
+    margin-bottom: 8px;
+  }
+
+  table.cmp-docs.m-cards thead th {
+    display: none;
+  }
+
+  table.cmp-docs.m-cards thead th:first-child {
+    display: block;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  /* Label translation: checkbox beside the product, "select all" stays on top */
+  table.tr-table.m-cards thead {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+
+  table.tr-table.m-cards thead tr {
+    display: flex;
+    margin-bottom: 8px;
+  }
+
+  table.tr-table.m-cards thead th {
+    display: none;
+  }
+
+  table.tr-table.m-cards thead th.tr-table__check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border: 0;
+    background: none;
+  }
+
+  table.tr-table.m-cards thead th.tr-table__check::after {
+    content: 'Select all';
+  }
+
+  table.tr-table.m-cards tbody tr {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  table.tr-table.m-cards tbody td.tr-table__check {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    width: 28px;
+  }
+
+  table.tr-table.m-cards tbody td:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  table.tr-table.m-cards tbody td:nth-child(3) {
+    grid-column: 2;
+  }
+
+  table.tr-table.m-cards tbody td.tr-empty {
+    grid-column: 1 / -1;
+  }
+
+  .tr-check {
+    width: 22px;
+    height: 22px;
+  }
+
+  .tr-panel.tr-list {
+    overflow: visible;
+  }
+
+  /* Dashboard: inventory rows */
+  table.m-cards.m-stock tbody tr {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: end;
+    gap: 6px 12px;
+  }
+
+  table.m-cards.m-stock tbody td.dtable__name {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  table.m-cards.m-stock tbody td.dtable__code {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  table.m-cards.m-stock tbody td.col-level {
+    display: none; /* decorative level bar; the figure and status sit beside it */
+  }
+
+  table.m-cards.m-stock tbody td.num {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: right;
+  }
+
+  table.m-cards.m-stock tbody td.dtable__right {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  /* Dashboard: market rows */
+  table.m-cards.m-markets tbody tr {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+  }
+
+  table.m-cards.m-markets tbody td:first-child {
+    grid-column: 1;
+  }
+
+  table.m-cards.m-markets tbody td.dtable__right {
+    grid-column: 1 / -1;
+  }
+
+  table.m-cards.m-markets .btn--table {
+    width: 100%;
+  }
+
+  /* ---------- Dialogs ---------- */
+  .modal-scrim {
+    padding: 8px;
+  }
+
+  .modal {
+    max-width: 100%;
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    min-width: 0;
+  }
+
+  .modal__head {
+    flex: none;
+    gap: 12px;
+    padding: 16px 16px 12px;
+  }
+
+  .modal__head > div {
+    min-width: 0;
+  }
+
+  .modal__title,
+  .modal--lg .modal__title {
+    font-size: 18px;
+    line-height: 26px;
+    overflow-wrap: anywhere;
+  }
+
+  .modal__close {
+    flex: none;
+    width: 40px;
+    height: 40px;
+  }
+
+  .modal__body {
+    flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: 12px 16px 16px;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .modal__foot {
+    flex: none;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+
+  .modal__foot > * {
+    flex: 1 1 130px;
+    justify-content: center;
+    margin: 0;
+  }
+
+  .more__item,
+  .menu__item,
+  .rich-select__opt {
+    min-height: 44px;
+  }
+
+  /* ---------- Send Me to the Moon ---------- */
+  .mm-steps {
+    overflow: visible;
+  }
+
+  .mm-steps ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mm-steps li {
+    min-width: 0;
+  }
+
+  .mm-steps li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .mm-step {
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 8px;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 17px;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .mm-step__n {
+    flex: none;
+  }
+
+  .mm-empty {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mm-empty__text {
+    max-width: 100%;
+  }
+
+  .mm-foot,
+  .mm-foot__right,
+  .mm-foot__group {
+    width: 100%;
+  }
+
+  .mm-foot {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .mm-foot .btn,
+  .mm-foot .mm-btn {
+    flex: 1 1 140px;
+    justify-content: center;
+  }
+
+  .mm-hero__ctrl button {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* ---------- Sign-in and onboarding ---------- */
+  .onb-main {
+    grid-template-columns: minmax(0, 1fr);
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .onb-title {
+    font-size: 24px;
+    line-height: 30px;
+    overflow-wrap: anywhere;
+  }
+
+  .onb-nav .btn,
+  .onb-nav__next .btn {
+    flex: none;
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .auth-link,
+  .demo-fill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+  }
+}
+
+@media (max-width: 359px) {
+  .page {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  table.m-cards tbody tr {
+    gap: 10px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Charts: use the full width so each bar is easier to tap */
+  .ch-bar {
+    gap: 6px;
+  }
+
+  .ch-bar__cols {
+    gap: 2px;
+  }
+
+  .ch-bar__col {
+    padding-right: 3px;
+    padding-left: 3px;
+  }
+
+  .ch-bar__label {
+    text-overflow: clip;
+  }
+
+  .auth-card label:has(input[type='checkbox']) {
+    min-height: 32px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 767px) {
+  table.m-cards.m-stock tbody td.dtable__code {
+    white-space: nowrap;
+  }
+
+  /* Card headings keep their "View all" link beside the title */
+  .dash .card__head {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+
+  .dash .card__head > :first-child {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .tr-panel.tr-list {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 767px) {
+  a.link.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+  }
+
+  .mm-sw {
+    width: 36px;
+    height: 36px;
+  }
+
+  .mm-colors__set {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .mm-colors__custom input[type='color'] {
+    width: 40px;
+    height: 40px;
+  }
+
+  .mm-side__row .link {
+    min-height: 36px;
+  }
+
+  .mm-devices button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Drawer header: the logo shrinks to leave room for the close button */
+@media (max-width: 1023px) {
+  .sidebar__logo {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .sidebar__logo .logo,
+  .sidebar__logo .logo-lockup {
+    max-width: 100%;
+  }
+
+  .sidebar__logo .logo-lockup {
+    height: auto;
+  }
+}
+
+/* ================= Small landscape tablets: sidebar showing, little room beside it ================= */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  /* Inventory product details were squeezed into a one-word column */
+  .inv-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Summary tiles: icon above the figure so captions don't break word by word */
+  .bm-tiles .bm-tile {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

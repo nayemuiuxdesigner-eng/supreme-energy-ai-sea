@@ -47,7 +47,7 @@ export function DocumentsTab({ m }: { m: Market }) {
 
       {docs.length ? (
         <div className="bm-table-wrap">
-          <table className="bm-table docs-table cmp-docs">
+          <table className="bm-table docs-table cmp-docs m-cards">
             <thead>
               <tr>
                 <th scope="col" aria-sort={asc ? 'ascending' : 'descending'}>
@@ -75,15 +75,15 @@ export function DocumentsTab({ m }: { m: Market }) {
                         {d.name}
                       </span>
                     </td>
-                    <td>{d.category ?? 'Other'}</td>
-                    <td>{docTypeLabel(d.fileName)}</td>
-                    <td>
+                    <td data-label="Type">{d.category ?? 'Other'}</td>
+                    <td data-label="Format">{docTypeLabel(d.fileName)}</td>
+                    <td data-label="Uploaded">
                       <span className="cmp-uploaded">
                         {formatDay(d.added ?? d.updated)}
                         <small>{d.uploadedBy ?? 'Your team'}</small>
                       </span>
                     </td>
-                    <td>
+                    <td data-label="Status">
                       <span className="bm-status" style={{ '--c': STATUS_COLOR[status] } as React.CSSProperties}>
                         <i aria-hidden="true" /> {status}
                       </span>

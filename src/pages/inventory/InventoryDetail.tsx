@@ -153,7 +153,7 @@ export function InventoryDetail() {
         </div>
         {item.history.length ? (
           <div className="bm-table-wrap">
-            <table className="bm-table inv-history">
+            <table className="bm-table inv-history m-cards">
               <thead>
                 <tr>
                   <th scope="col">Updated Date &amp; Time</th>
@@ -168,10 +168,10 @@ export function InventoryDetail() {
               <tbody>
                 {item.history.map((h) => (
                   <tr key={h.id}>
-                    <td className="inv-when">{formatWhen(h.at)}</td>
-                    <td className={`inv-change inv-change--${h.change > 0 ? 'up' : h.change < 0 ? 'down' : 'flat'}`}>{signed(h.change)}</td>
-                    <td>{h.after.toLocaleString('en-US')}</td>
-                    <td>{h.note}</td>
+                    <td data-label="Updated Date & Time" className="inv-when">{formatWhen(h.at)}</td>
+                    <td data-label="Stock Change" className={`inv-change inv-change--${h.change > 0 ? 'up' : h.change < 0 ? 'down' : 'flat'}`}>{signed(h.change)}</td>
+                    <td data-label="Current Stock">{h.after.toLocaleString('en-US')}</td>
+                    <td data-label="Reason / Note">{h.note}</td>
                     <td className="prd-list__action">
                       <button
                         type="button"

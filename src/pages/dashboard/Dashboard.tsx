@@ -228,7 +228,7 @@ function InventorySummary() {
       </ul>
 
       <div className="table-scroll">
-        <table className="dtable">
+        <table className="dtable m-cards m-stock">
           <thead>
             <tr>
               <th scope="col">SKU</th>
@@ -256,7 +256,7 @@ function InventorySummary() {
                       <span style={{ width: `${stockLevel(it.stock, it.lowAt)}%`, background: meterColor[st] }} />
                     </div>
                   </td>
-                  <td className="num">{it.stock.toLocaleString('en-US')}</td>
+                  <td data-label="Stock" className="num">{it.stock.toLocaleString('en-US')}</td>
                   <td className="dtable__right">
                     <StatusPill tone={STATUS_TONE[st]}>{st}</StatusPill>
                   </td>
@@ -287,7 +287,7 @@ function ComplianceSnapshot() {
       </div>
 
       <div className="table-scroll">
-        <table className="dtable">
+        <table className="dtable m-cards m-markets">
           <thead>
             <tr>
               <th scope="col">Country</th>

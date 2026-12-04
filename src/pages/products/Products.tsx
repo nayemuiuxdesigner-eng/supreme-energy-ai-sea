@@ -136,7 +136,7 @@ export function Products() {
 
         {list.length ? (
           <div className="bm-table-wrap">
-            <table className="bm-table prd-list">
+            <table className="bm-table prd-list m-cards">
               <thead>
                 <tr>
                   <th scope="col">Product</th>
@@ -167,11 +167,11 @@ export function Products() {
                           </span>
                         </Link>
                       </td>
-                      <td>{p.brand}</td>
-                      <td>
+                      <td data-label="Brand">{p.brand}</td>
+                      <td data-label="Status">
                         <ProductStatus p={p} />
                       </td>
-                      <td>
+                      <td data-label="Language">
                         {langs.length ? (
                           <span className="flag-stack" aria-label={langs.map((l) => langInfo(l).name).join(', ')}>
                             {shown.map((l) => (
@@ -183,8 +183,8 @@ export function Products() {
                           <span className="muted">—</span>
                         )}
                       </td>
-                      <td>{p.type}</td>
-                      <td>{p.size}</td>
+                      <td data-label="Type">{p.type}</td>
+                      <td data-label="Size">{p.size}</td>
                       <td className="prd-list__action">
                         <span className="bm-icon-actions">
                           <Link to={`/products/${p.sku}`} className="bm-icon-btn" aria-label={`View ${p.name}`}>

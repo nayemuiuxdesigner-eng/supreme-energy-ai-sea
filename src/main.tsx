@@ -14,6 +14,8 @@ import './styles/enterprise.css';
 import './styles/reference.css';
 // Official Supreme Energy design system (design-system.md) — final layer
 import './styles/design-system.css';
+// Phone layout and the mobile navigation drawer; nothing in it applies at 1280px and wider
+import './styles/mobile.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

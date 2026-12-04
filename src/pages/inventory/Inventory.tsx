@@ -146,7 +146,7 @@ export function Inventory() {
 
             {rows.length ? (
               <div className="bm-table-wrap">
-                <table className="bm-table prd-list inv-table">
+                <table className="bm-table prd-list inv-table m-cards">
                   <thead>
                     <tr>
                       <th scope="col">Product</th>
@@ -181,15 +181,15 @@ export function Inventory() {
                               </span>
                             </Link>
                           </td>
-                          <td>{prod?.brand ?? <span className="muted">—</span>}</td>
-                          <td>{i.size}</td>
-                          <td className={`inv-qty inv-qty--${st === 'In Stock' ? 'ok' : st === 'Low Stock' ? 'low' : 'out'}`}>{i.stock.toLocaleString('en-US')}</td>
-                          <td>
+                          <td data-label="Brand">{prod?.brand ?? <span className="muted">—</span>}</td>
+                          <td data-label="Size / Variant">{i.size}</td>
+                          <td data-label="Stock" className={`inv-qty inv-qty--${st === 'In Stock' ? 'ok' : st === 'Low Stock' ? 'low' : 'out'}`}>{i.stock.toLocaleString('en-US')}</td>
+                          <td data-label="Status">
                             <span className="bm-status bm-status--plain" style={{ '--c': STATUS_COLOR[st] } as React.CSSProperties}>
                               <i aria-hidden="true" /> {st}
                             </span>
                           </td>
-                          <td>
+                          <td data-label="Language">
                             {langs.length ? (
                               <span className="flag-stack" aria-label={langs.map((l) => langInfo(l).name).join(', ')}>
                                 {shown.map((l) => (
@@ -201,7 +201,7 @@ export function Inventory() {
                               <span className="muted">—</span>
                             )}
                           </td>
-                          <td className="inv-when">{formatWhen(i.updated)}</td>
+                          <td data-label="Last Updated" className="inv-when">{formatWhen(i.updated)}</td>
                           <td className="prd-list__action">
                             <span className="bm-icon-actions">
                               <Link to={`/inventory/${i.id}`} state={{ from, adjust: true }} className="bm-icon-btn" aria-label={`Adjust stock for ${i.name}, ${i.size}`}>

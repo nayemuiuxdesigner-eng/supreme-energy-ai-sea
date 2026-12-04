@@ -23,11 +23,24 @@ export function AppShell() {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  // While the drawer is open (phones and tablets): the page behind cannot scroll or take focus,
+  // Escape closes it, and it closes by itself if the window grows to the desktop layout
   useEffect(() => {
     if (!navOpen) return;
+    const root = document.documentElement;
+    root.classList.add('nav-locked');
+    document.querySelector<HTMLElement>('.sidebar__close')?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setNavOpen(false);
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onWide = () => desktop.matches && setNavOpen(false);
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    desktop.addEventListener('change', onWide);
+    return () => {
+      root.classList.remove('nav-locked');
+      document.removeEventListener('keydown', onKey);
+      desktop.removeEventListener('change', onWide);
+      document.querySelector<HTMLElement>('.topbar__menu')?.focus({ preventScroll: true });
+    };
   }, [navOpen]);
 
   return (
@@ -37,7 +50,7 @@ export function AppShell() {
       </a>
       <Sidebar open={navOpen} onClose={() => setNavOpen(false)} />
       {navOpen && <div className="shell__scrim" onClick={() => setNavOpen(false)} aria-hidden="true" />}
-      <div className="shell__main">
+      <div className="shell__main" inert={navOpen}>
         <Topbar onMenu={() => setNavOpen(true)} menuOpen={navOpen} />
         <main id="main" className="page" tabIndex={-1}>
           {restricted ? (

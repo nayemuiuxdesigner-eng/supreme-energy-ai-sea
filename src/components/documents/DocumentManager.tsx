@@ -107,7 +107,7 @@ export function DocumentManager({ owner, docs, onChange, title, sub, emptyTitle,
 
       {docs.length ? (
         <div className="bm-table-wrap">
-          <table className="bm-table docs-table">
+          <table className="bm-table docs-table m-cards">
             <thead>
               <tr>
                 <th scope="col">Name</th>
@@ -133,12 +133,12 @@ export function DocumentManager({ owner, docs, onChange, title, sub, emptyTitle,
                       </span>
                     </td>
                     {!compact && (
-                      <td>
+                      <td data-label="Type">
                         <span className={`type-badge type-badge--${BADGE[type] ?? 'blue'}`}>{type}</span>
                       </td>
                     )}
-                    <td className="docs-table__size">{formatBytes(d.size)}</td>
-                    <td className="bm-table__right docs-table__date">{compact ? formatDay(d.updated) : formatDateTime(d.updated)}</td>
+                    <td data-label="Size" className="docs-table__size">{formatBytes(d.size)}</td>
+                    <td data-label="Added Date" className="bm-table__right docs-table__date">{compact ? formatDay(d.updated) : formatDateTime(d.updated)}</td>
                     <td className="bm-table__right">
                       <span className="bm-icon-actions">
                         <button type="button" className="bm-icon-btn" onClick={() => view(d)} aria-label={`View ${d.fileName}`}>

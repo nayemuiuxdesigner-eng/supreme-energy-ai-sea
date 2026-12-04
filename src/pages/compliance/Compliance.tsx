@@ -135,7 +135,7 @@ export function Compliance() {
           </p>
         </div>
         <div className="bm-table-wrap">
-          <table className="bm-table prd-list cmp-table">
+          <table className="bm-table prd-list cmp-table m-cards">
             <thead>
               <tr>
                 <th scope="col">Country/Market</th>
@@ -161,7 +161,7 @@ export function Compliance() {
                         <span className="text-white">{m.country}</span>
                       </span>
                     </td>
-                    <td className="cmp-col-lang">
+                    <td data-label="Language(s)" className="cmp-col-lang">
                       <span className="cmp-chips">
                         {m.languages.map((l) => (
                           <span key={l} className="cmp-chip">
@@ -170,18 +170,18 @@ export function Compliance() {
                         ))}
                       </span>
                     </td>
-                    <td>
+                    <td data-label="Documents">
                       <Link to={`/compliance/${m.code}/files`} className="cmp-files" aria-label={`View files for ${m.country}`}>
                         <FolderOpen aria-hidden="true" /> View Files · {m.documents.length}
                       </Link>
                     </td>
-                    <td>
+                    <td data-label="Information">
                       <InfoBadge value={m.infoStatus} />
                     </td>
-                    <td>
+                    <td data-label="Status">
                       <ComplianceBadge value={m.compliance} />
                     </td>
-                    <td className="inv-when">{formatWhen(m.updated)}</td>
+                    <td data-label="Last Updated" className="inv-when">{formatWhen(m.updated)}</td>
                     <td className="prd-list__action">
                       <Link to={`/compliance/${m.code}`} className="btn btn--table" aria-label={`Manage ${m.country}`}>
                         <TblManage aria-hidden="true" /> Manage

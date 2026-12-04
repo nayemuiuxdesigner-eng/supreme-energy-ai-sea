@@ -34,7 +34,8 @@ export function Sidebar({ open, onClose }: Props) {
         </button>
       </div>
 
-      <nav className="sidebar__nav">
+      {/* Tapping any link closes the drawer, including the page already open */}
+      <nav className="sidebar__nav" onClick={(e) => (e.target as HTMLElement).closest('a') && onClose()}>
         {NAV.map((group) => (
           <div key={group.label} className="sidebar__group">
             <p className="sidebar__group-label">{group.label}</p>
@@ -89,7 +90,7 @@ export function Sidebar({ open, onClose }: Props) {
         <p className="sidebar__plan-note">
           {plan.name} plan · ${plan.perMonth}/mo{subscription.status === 'trial' ? ' after trial' : plan.total ? ' equivalent' : ''}
         </p>
-        <NavLink to="/subscription" className="link sidebar__plan-link">
+        <NavLink to="/subscription" className="link sidebar__plan-link" onClick={onClose}>
           View Plan <ArrowRight aria-hidden="true" />
         </NavLink>
       </div>
