@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Check } from '../../components/icons';
 import { useToast } from '../../components/ui/toastContext';
 import { useStore, type Campaign } from '../../app/store';
-import { newCampaign } from '../../lib/moon';
+import { newCampaign, videoHeadline } from '../../lib/moon';
 import { recordVideo, templateById, VIDEO_TEMPLATES } from '../../lib/moonVideo';
 import { putVideo, videoKey } from '../../lib/videoStore';
 import { BrandStep, CanStep } from './SetupSteps';
@@ -105,11 +105,11 @@ export function Wizard() {
     const ac = new AbortController();
     abort.current = ac;
     try {
-      const result = await recordVideo({ ...media.params, template: cur.video.template, headline: cur.video.headline, duration: cur.video.duration }, cur.video.format, (p) => setGen((g) => ({ ...g, progress: p })), ac.signal);
+      const result = await recordVideo({ ...media.params, template: cur.video.template, headline: videoHeadline(cur), duration: cur.video.duration }, cur.video.format, (p) => setGen((g) => ({ ...g, progress: p })), ac.signal);
       URL.revokeObjectURL(result.url);
       const version = (cur.versions[0]?.version ?? 0) + 1;
       await putVideo(videoKey(cur.id, version), result.blob);
-      const entry = { version, at: new Date().toISOString(), ratio: result.ratio, duration: result.duration, ext: result.ext, size: result.blob.size, template: templateById(cur.video.template).name, headline: cur.video.headline };
+      const entry = { version, at: new Date().toISOString(), ratio: result.ratio, duration: result.duration, ext: result.ext, size: result.blob.size, template: templateById(cur.video.template).name, headline: videoHeadline(cur) };
       persist({ versions: [entry, ...cRef.current.versions], approvedVersion: version, status: 'Ready for Review', step: Math.max(cRef.current.step, 3) });
       setGen({ progress: 1, error: '', running: false });
       go(3, 'review');

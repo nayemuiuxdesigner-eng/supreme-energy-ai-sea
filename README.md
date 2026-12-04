@@ -107,6 +107,7 @@ None are required. See [`.env.example`](.env.example). Never commit real keys or
 - **Translations** are prepared sample text and are not legally verified.
 - **Compliance** statuses are recorded manually. They are not legal advice or government approval.
 - **Campaign video** is rendered in the browser from templates using the campaign's can, colours and text. It is not AI-generated.
+- **Custom AI prompt** is optional. With no prompt, the video is generated from the campaign settings. A written prompt is saved with the campaign but nothing is generated from it until an AI video service is connected.
 - **Campaign links** open only in the browser where the campaign was created. Nothing is published to social media.
 
 ## External services required for production

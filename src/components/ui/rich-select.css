@@ -1,4 +1,9 @@
 /* Platform dropdown — client design (Figma "05 Add Product — DroPdowm"): navy panel, 40px rows, outlined selection */
+/* A long selected value truncates instead of widening a narrow screen */
+.field.rich-select {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .rich-select__control {
   position: relative;
 }

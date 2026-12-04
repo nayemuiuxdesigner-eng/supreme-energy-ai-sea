@@ -65,6 +65,9 @@ export function normalizeCampaign(c: Partial<Campaign> & { id: string }): Campai
   return out;
 }
 
+/** The headline drawn into the video. A cleared headline falls back to the campaign's own wording. */
+export const videoHeadline = (c: Campaign) => c.video.headline.trim() || c.messages.headline.trim() || c.name.trim() || 'Send Me to the Moon';
+
 export const progressPct = (c: Campaign) => Math.round((Math.min(5, c.step) / 5) * 100);
 
 export const latestVersion = (c: Campaign) => c.versions.find((v) => v.version === c.approvedVersion) ?? c.versions[0] ?? null;

@@ -6,9 +6,9 @@ import { SelectField, TextArea, TextField } from '../../components/ui/Field';
 import { StatusPill } from '../../components/ui/StatusPill';
 import { useToast } from '../../components/ui/toastContext';
 import type { Campaign, VideoSettings, VideoTemplateId } from '../../app/store';
-import { DURATIONS, STATUS_TONE, TEMPLATE_VIDEOS } from '../../lib/moon';
-import { pickMime, RATIO_IDS, RATIOS, templateById, VIDEO_TEMPLATES, type RatioId } from '../../lib/moonVideo';
-import { CanPreview, formatTime, saveBlob, slug, usePoster, useVideoUrl, VideoPlayer } from './shared';
+import { DURATIONS, STATUS_TONE, TEMPLATE_VIDEOS, videoHeadline } from '../../lib/moon';
+import { CAN_COLORS, CAN_TEMPLATES, pickMime, RATIO_IDS, RATIOS, templateById, VIDEO_TEMPLATES, type RatioId } from '../../lib/moonVideo';
+import { CanPreview, formatTime, saveBlob, slug, usePoster, useVideoUrl, VideoPlayer, type MoonMedia } from './shared';
 import { Swatches } from './SetupSteps';
 import { TemplateGrid } from './Templates';
 import { BackButton, NextButton, PanelHead, StepFooter, type WizardProps } from './Wizard';
@@ -23,20 +23,56 @@ function draftPrompt(c: Campaign) {
   return `Create a ${c.video.duration}-second ${c.type.toLowerCase()} video for ${brand}. Style: ${tpl.name} — ${tpl.description} Show the ${c.can.template} can in colour ${c.can.color.toUpperCase()} with the brand logo. Headline: “${c.video.headline}”.${c.can.tagline ? ` Tagline: “${c.can.tagline}”.` : ''} Cinematic lighting, moon backdrop, energetic mood.`.slice(0, 1000);
 }
 
+/** The campaign settings every generated video is built from, with or without a prompt */
+function campaignSettings(c: Campaign, media: MoonMedia): [string, string][] {
+  const colour = CAN_COLORS.find((x) => x.hex === c.can.color.toLowerCase())?.name ?? c.can.color.toUpperCase();
+  const can = CAN_TEMPLATES.find((x) => x.id === c.can.template)?.name ?? c.can.template;
+  return [
+    ['Campaign', [c.name.trim(), c.type].filter(Boolean).join(' · ')],
+    ['Brand', c.can.brandName || c.brandName || media.brand?.name || 'Not named yet'],
+    ['Product', media.product?.name ?? 'No catalogue product selected'],
+    ['Can', `${can} · ${colour}${c.can.usePhoto ? ' · product photo' : ''}`],
+    ['Template', templateById(c.video.template).name],
+    ['Headline', videoHeadline(c)],
+    ['Output', `${RATIOS[c.video.format].label} (${c.video.format}) · ${c.video.duration} seconds`],
+  ];
+}
+
+/** What the video does when no prompt is written */
+function defaultDirection(c: Campaign, media: MoonMedia) {
+  const brand = c.can.brandName || c.brandName || media.brand?.name || 'your brand';
+  return `${c.type} video for ${brand}${media.product ? `, featuring ${media.product.name}` : ''}. ${templateById(c.video.template).description} Uses your can design, logo and headline.`;
+}
+
 /* ------------------------------------------------------------------ Step 3 · Video Template */
 
 export function VideoStep({ c, media, update, persist, go, gen, generate }: WizardProps) {
   const [device, setDevice] = useState<'wide' | 'tall'>(c.video.format === '9:16' || c.video.format === '4:5' ? 'tall' : 'wide');
   const [aiNotice, setAiNotice] = useState(false);
   const setVideo = (p: Partial<VideoSettings>) => update((cur) => ({ video: { ...cur.video, ...p } }));
-  const prompt = c.video.approach === 'prompt';
+  const promptTab = c.video.approach === 'prompt';
+  const customPrompt = c.video.prompt.trim();
   // The preview screen is 16:9 (desktop) or 9:16 (mobile). Square and 4:5 videos keep their own shape inside it.
   const screenRatio: RatioId = device === 'tall' ? '9:16' : '16:9';
   const previewRatio: RatioId = c.video.format === '1:1' || c.video.format === '4:5' ? c.video.format : screenRatio;
 
-  const onGenerate = () => (prompt ? setAiNotice(true) : generate());
+  // No prompt (or the Video Template tab): render straight away from the campaign settings.
+  // A written prompt needs an AI video service, which is not connected, so nothing is rendered from it.
+  const onGenerate = () => (promptTab && customPrompt ? setAiNotice(true) : generate());
   const [shown, setShown] = useState<'template' | 'mine'>('template');
   const templateVideo = TEMPLATE_VIDEOS[c.video.template];
+
+  const customization = (
+    <div className="mm-box">
+      <h3 className="mm-dot">Template Customization</h3>
+      <hr className="mm-rule" />
+      <div className="mm-custom">
+        <TextField label="Video Headline" value={c.video.headline} maxLength={60} placeholder={videoHeadline({ ...c, video: { ...c.video, headline: '' } })} onChange={(e) => setVideo({ headline: e.target.value })} />
+        <SelectField label="Video Format" value={c.video.format} onChange={(e) => { const f = e.target.value as RatioId; setVideo({ format: f }); setDevice(f === '9:16' || f === '4:5' ? 'tall' : 'wide'); }} options={formatOptions} />
+        <SelectField label="Video Duration" value={String(c.video.duration)} onChange={(e) => setVideo({ duration: Number(e.target.value) })} options={durationOptions} />
+      </div>
+    </div>
+  );
 
   return (
     <>
@@ -54,42 +90,81 @@ export function VideoStep({ c, media, update, persist, go, gen, generate }: Wiza
             ]}
           />
 
-          <TemplateGrid
-            selected={c.video.template}
-            onSelect={(template) => {
-              setVideo({ template });
-              setShown('template');
-            }}
-          />
+          {promptTab ? (
+            <>
+              <div className="mm-box">
+                <div className="mm-box__head">
+                  <h3 className="mm-dot">Custom AI Prompt</h3>
+                  <span className="mm-ai">
+                    <Sparkles aria-hidden="true" /> AI service not connected
+                  </span>
+                </div>
+                <hr className="mm-rule" />
+                <p className="mm-note">
+                  <i aria-hidden="true" /> No prompt needed. You can generate your video directly using your selected brand and template.
+                </p>
+                <TextArea label="AI Prompt" optional rows={4} maxLength={1000} value={c.video.prompt} onChange={(e) => setVideo({ prompt: e.target.value })} placeholder="Describe your video idea (optional). Leave empty to use our default creative direction." hint={`${c.video.prompt.length}/1,000`} />
+                <div className="mm-box__row mm-box__row--end">
+                  {c.video.prompt && (
+                    <button type="button" className="mm-btn mm-btn--sm" onClick={() => setVideo({ prompt: '' })}>
+                      Clear prompt
+                    </button>
+                  )}
+                  <button type="button" className="mm-btn mm-btn--sm" onClick={() => setVideo({ prompt: draftPrompt(c) })}>
+                    <Pencil aria-hidden="true" /> Help me write a prompt
+                  </button>
+                </div>
+              </div>
 
-          <div className="mm-box">
-            <h3 className="mm-dot">Template Customization</h3>
-            <hr className="mm-rule" />
-            <div className="mm-custom">
-              <TextField label="Video Headline" value={c.video.headline} maxLength={60} onChange={(e) => setVideo({ headline: e.target.value })} />
-              <SelectField label="Video Format" value={c.video.format} onChange={(e) => { const f = e.target.value as RatioId; setVideo({ format: f }); setDevice(f === '9:16' || f === '4:5' ? 'tall' : 'wide'); }} options={formatOptions} />
-              <SelectField label="Video Duration" value={String(c.video.duration)} onChange={(e) => setVideo({ duration: Number(e.target.value) })} options={durationOptions} />
-            </div>
-          </div>
+              <div className="mm-box">
+                <h3 className="mm-dot">{customPrompt ? 'Custom Direction' : 'Default Creative Direction'}</h3>
+                <hr className="mm-rule" />
+                <p className="mm-direction" aria-live="polite">
+                  {customPrompt ? 'Your prompt is saved with the campaign. Generating from it needs an AI video service that is not connected yet.' : defaultDirection(c, media)}
+                </p>
+                <dl className="mm-kv">
+                  {campaignSettings(c, media).map(([k, v]) => (
+                    <div key={k}>
+                      <dt>{k}</dt>
+                      <dd>{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
 
-          <div className="mm-box">
-            <div className="mm-box__head">
-              <h3 className="mm-dot">Customize With AI Prompt</h3>
-              <span className="mm-ai">
-                <Sparkles aria-hidden="true" /> AI service not connected
-              </span>
-            </div>
-            <hr className="mm-rule" />
-            <TextArea label="Video Prompt" optional={!prompt} rows={4} maxLength={1000} value={c.video.prompt} onChange={(e) => setVideo({ prompt: e.target.value })} placeholder="Describe the video you want, e.g. a cinematic product reveal on a rocky surface with a full moon." hint={`${c.video.prompt.length}/1,000`} />
-            <div className="mm-box__row">
-              <p className="mm-note">
-                <i aria-hidden="true" /> You can generate a video using your selected template without adding a custom prompt.
-              </p>
-              <button type="button" className="mm-btn mm-btn--sm" onClick={() => setVideo({ prompt: draftPrompt(c) })}>
-                <Pencil aria-hidden="true" /> Help me write a prompt
-              </button>
-            </div>
-          </div>
+              {customization}
+            </>
+          ) : (
+            <>
+              <TemplateGrid
+                selected={c.video.template}
+                onSelect={(template) => {
+                  setVideo({ template });
+                  setShown('template');
+                }}
+              />
+
+              {customization}
+
+              <div className="mm-box">
+                <div className="mm-box__row">
+                  <h3 className="mm-dot">Customize With AI Prompt <small>(Optional)</small></h3>
+                  <button type="button" className="mm-btn mm-btn--sm" onClick={() => setVideo({ approach: 'prompt' })}>
+                    <Sparkles aria-hidden="true" /> Open Custom AI Prompt
+                  </button>
+                </div>
+                <p className="mm-note">
+                  <i aria-hidden="true" /> No prompt needed. You can generate your video directly using your selected brand and template.
+                </p>
+              </div>
+            </>
+          )}
+
+          {!pickMime() && (
+            <FormAlert tone="error" title="This browser cannot create video files">
+              Open the campaign in a current version of Chrome, Edge or Firefox to generate your video.
+            </FormAlert>
+          )}
 
           {gen.error && (
             <FormAlert tone="error" title="The video could not be generated">
@@ -97,13 +172,13 @@ export function VideoStep({ c, media, update, persist, go, gen, generate }: Wiza
             </FormAlert>
           )}
 
-          <div className="mm-actions">
+          <div className="mm-actions mm-actions--wrap mm-actions--gen">
             {c.versions.length > 0 && (
               <button type="button" className="mm-btn" onClick={() => go(3, 'review')}>
                 View generated video
               </button>
             )}
-            <button type="button" className="btn btn--primary" onClick={onGenerate} disabled={!media.params || gen.running || !pickMime() || (prompt && !c.video.prompt.trim())}>
+            <button type="button" className="btn btn--primary" onClick={onGenerate} disabled={!media.params || gen.running || !pickMime()}>
               Generate Video <Sparkles aria-hidden="true" />
             </button>
           </div>
@@ -163,28 +238,31 @@ export function VideoStep({ c, media, update, persist, go, gen, generate }: Wiza
           open
           onClose={() => setAiNotice(false)}
           title="AI video generation isn’t connected"
-          subtitle="Your prompt is saved with the campaign."
+          subtitle="Nothing was generated from your prompt"
           footer={
             <>
               <button type="button" className="btn btn--secondary" onClick={() => setAiNotice(false)}>
-                Close
+                Keep editing
               </button>
               <button
                 type="button"
                 className="btn btn--primary"
                 onClick={() => {
                   setAiNotice(false);
-                  setVideo({ approach: 'template' });
                   generate();
                 }}
               >
-                Generate from template instead
+                Generate without the prompt
               </button>
             </>
           }
         >
           <p className="muted">
-            Creating a video from a written prompt needs an AI video service, which hasn’t been connected to this platform yet. No video was generated from your prompt. You can generate one now from the “{templateById(c.video.template).name}” template with your can, logo and headline.
+            Creating a video from a written prompt needs an AI video generation API, with a backend that holds its API key and returns the finished file. Neither is connected to this platform yet.
+          </p>
+          <p className="mm-quote">{customPrompt}</p>
+          <p className="muted">
+            Your prompt stays saved with the campaign. You can generate a video now with the default creative direction: the “{templateById(c.video.template).name}” template with your brand, can, logo and headline. The prompt will not affect that video.
           </p>
         </Modal>
       )}
@@ -376,7 +454,7 @@ export function EditorView({ c, media, update, persist, go, generate }: WizardPr
               <p className="field__label">Can colour (also sets the effects colour)</p>
               <Swatches value={c.can.color} onChange={(color) => update((cur) => ({ can: { ...cur.can, color } }))} />
             </div>
-            <TextArea className="span-2" label="Video prompt" optional rows={3} maxLength={1000} value={c.video.prompt} onChange={(e) => setVideo({ prompt: e.target.value })} hint="Saved with the campaign for an AI video service — it does not change the template video." />
+            <TextArea className="span-2" label="AI Prompt" optional rows={3} maxLength={1000} value={c.video.prompt} onChange={(e) => setVideo({ prompt: e.target.value })} hint="Saved with the campaign for an AI video service — it does not change the generated video." />
           </div>
           <img className="mm-side__art" src={TEMPLATE_VIDEOS[c.video.template].poster} alt="" />
         </aside>

@@ -4,6 +4,7 @@ import { TextArea, TextField } from '../../components/ui/Field';
 import { Trash2 } from '../../components/icons';
 import { useStore, type Campaign, type Milestone } from '../../app/store';
 import { DEFAULT_LOGO } from '../../lib/brands';
+import { videoHeadline } from '../../lib/moon';
 import { buildCan, buildLogo, drawFrame, RATIOS, timeline, type CanArt, type CanSource, type RatioId, type VideoParams } from '../../lib/moonVideo';
 import { getVideo, videoKey } from '../../lib/videoStore';
 
@@ -52,13 +53,14 @@ export function useMoonMedia(c: Campaign) {
     };
   }, [art, logoSrc, productSrc]);
 
+  const headline = videoHeadline(c);
   const params = useMemo<VideoParams | null>(
     () =>
       state.can
         ? {
             template: c.video.template,
             hidden: [],
-            headline: c.video.headline,
+            headline,
             tagline: c.can.tagline,
             primary: c.can.color,
             accent: ACCENT,
@@ -70,7 +72,7 @@ export function useMoonMedia(c: Campaign) {
             logo: state.logo,
           }
         : null,
-    [state, c.video, c.can.tagline, c.can.color, c.can.brandName, c.brandName],
+    [state, c.video, headline, c.can.tagline, c.can.color, c.can.brandName, c.brandName],
   );
 
   return { ...state, params, brand, product, logoSrc, productSrc, hasLogo: !!(c.logo || brand) };
